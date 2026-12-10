@@ -8,79 +8,60 @@ datasource db {
 }
 
 model Company {
-<<<<<<< HEAD
-  branches          Branch[]
-=======
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
-  id                String             @id @default(cuid())
-  name              String
-  email             String             @unique
-  phone             String?
-  address           String?
-  city              String?
-  state             String?
-  country           String?
-  zipCode           String?
-  taxNumber         String?
-  website           String?
-  logo              String?
-  isActive          Boolean            @default(true)
-  createdAt         DateTime           @default(now())
-  updatedAt         DateTime           @updatedAt
-  accounts          Account[]
-  attendance        Attendance[]
-<<<<<<< HEAD
-=======
-  branches          branches[]
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
-  chats             Chat[]
-  settings          CompanySettings?
-  customers         Customer[]
-  departments       Department[]
-  designations      Designation[]
-  employees         Employee[]
-  expenses          Expense[]
-<<<<<<< HEAD
-  inventoryItems    InventoryItem[]
-  invoices          Invoice[]
-  leads             Lead[]
-  holidays          Holiday[]
-  leaveBalances     LeaveBalance[]
-=======
-  holidays          holidays[]
-  inventoryItems    InventoryItem[]
-  invoices          Invoice[]
-  leads             Lead[]
-  leave_balances    leave_balances[]
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
-  leaveTypes        LeaveType[]
-  leaves            Leave[]
-  materialIssues    MaterialIssue[]
-  materialRequests  MaterialRequest[]
-  materialReturns   MaterialReturn[]
-  notifications     Notification[]
-  payments          Payment[]
-  payrolls          Payroll[]
-  payslips          Payslip[]
-  purchaseInvoices  PurchaseInvoice[]
-  purchaseOrders    PurchaseOrder[]
-  quotations        Quotation[]
-  sales             Sales[]
-  salesInvoices     SalesInvoice[]
-  salesOrders       SalesOrder[]
-  salesReturns      SalesReturn[]
-  serviceCategories ServiceCategory[]
-  serviceEnquiries  ServiceEnquiry[]
-  serviceRequests   ServiceRequest[]
-  slaPolicies       SLAPolicy[]
-  slas              SLA[]
-  stockTransactions StockTransaction[]
-  suppliers         Supplier[]
-  users             UserCompany[]
-<<<<<<< HEAD
-  warehouses        Warehouse[]
-  workOrders        WorkOrder[]
-=======
+  branches            Branch[]
+  id                  String                     @id @default(cuid())
+  name                String
+  email               String                     @unique
+  phone               String?
+  address             String?
+  city                String?
+  state               String?
+  country             String?
+  zipCode             String?
+  taxNumber           String?
+  website             String?
+  logo                String?
+  isActive            Boolean                    @default(true)
+  createdAt           DateTime                   @default(now())
+  updatedAt           DateTime                   @updatedAt
+  accounts            Account[]
+  attendance          Attendance[]
+  chats               Chat[]
+  settings            CompanySettings?
+  customers           Customer[]
+  departments         Department[]
+  designations        Designation[]
+  employees           Employee[]
+  expenses            Expense[]
+  inventoryItems      InventoryItem[]
+  invoices            Invoice[]
+  leads               Lead[]
+  holidays            Holiday[]
+  leaveBalances       LeaveBalance[]
+  leaveTypes          LeaveType[]
+  leaves              Leave[]
+  materialIssues      MaterialIssue[]
+  materialRequests    MaterialRequest[]
+  materialReturns     MaterialReturn[]
+  notifications       Notification[]
+  payments            Payment[]
+  payrolls            Payroll[]
+  payslips            Payslip[]
+  purchaseInvoices    PurchaseInvoice[]
+  purchaseOrders      PurchaseOrder[]
+  quotations          Quotation[]
+  sales               Sales[]
+  salesInvoices       SalesInvoice[]
+  salesOrders         SalesOrder[]
+  salesReturns        SalesReturn[]
+  serviceCategories   ServiceCategory[]
+  serviceEnquiries    ServiceEnquiry[]
+  serviceRequests     ServiceRequest[]
+  slaPolicies         SLAPolicy[]
+  slas                SLA[]
+  stockTransactions   StockTransaction[]
+  suppliers           Supplier[]
+  users               UserCompany[]
   warehouses          Warehouse[]
   workOrders          WorkOrder[]
   brands              Brand[]
@@ -88,66 +69,39 @@ model Company {
   subcategories       Subcategory[]
   products            Product[]
   productDeptMappings ProductDepartmentMapping[]
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
 
   @@map("companies")
 }
 
 model User {
-<<<<<<< HEAD
-  id                 String               @id @default(cuid())
-  email              String               @unique
-  loginId            String?              @unique
-  password           String
-  firstName          String
-  lastName           String
-  phone              String?
-  avatar             String?
-  isActive           Boolean              @default(true)
-  isVerified         Boolean              @default(false)
-  mustChangePassword Boolean              @default(false)
-  refreshToken       String?
-  lastLoginAt        DateTime?
-  createdAt          DateTime             @default(now())
-  updatedAt          DateTime             @updatedAt
-  chatMessages       ChatMessage[]
-  chatParticipants   ChatParticipant[]
-  employee           Employee?
-  notifications      Notification[]       @relation("NotificationRecipient")
-  sentNotifications  Notification[]       @relation("NotificationSender")
-  companies          UserCompany[]
+  id                  String               @id @default(cuid())
+  email               String               @unique
+  loginId             String?              @unique
+  password            String
+  firstName           String
+  lastName            String
+  phone               String?
+  avatar              String?
+  isActive            Boolean              @default(true)
+  isVerified          Boolean              @default(false)
+  mustChangePassword  Boolean              @default(false)
+  refreshToken        String?
+  lastLoginAt         DateTime?
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  chatMessages        ChatMessage[]
+  chatParticipants    ChatParticipant[]
+  employee            Employee?
+  notifications       Notification[]       @relation("NotificationRecipient")
+  sentNotifications   Notification[]       @relation("NotificationSender")
+  companies           UserCompany[]
   passwordResetTokens PasswordResetToken[]
-=======
-  id                    String                  @id @default(cuid())
-  email                 String                  @unique
-  loginId               String?                 @unique
-  password              String
-  firstName             String
-  lastName              String
-  phone                 String?
-  avatar                String?
-  isActive              Boolean                 @default(true)
-  isVerified            Boolean                 @default(false)
-  mustChangePassword    Boolean                 @default(false)
-  refreshToken          String?
-  lastLoginAt           DateTime?
-  createdAt             DateTime                @default(now())
-  updatedAt             DateTime                @updatedAt
-  chatMessages          ChatMessage[]
-  chatParticipants      ChatParticipant[]
-  employee              Employee?
-  notifications         Notification[]          @relation("NotificationRecipient")
-  sentNotifications     Notification[]          @relation("NotificationSender")
-  password_reset_tokens password_reset_tokens[]
-  companies             UserCompany[]
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
 
   @@index([email])
   @@index([loginId])
   @@map("users")
 }
 
-<<<<<<< HEAD
 model PasswordResetToken {
   id        String    @id @default(cuid())
   userId    String
@@ -162,8 +116,6 @@ model PasswordResetToken {
   @@map("password_reset_tokens")
 }
 
-=======
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
 model UserCompany {
   id        String   @id @default(cuid())
   userId    String
@@ -183,47 +135,26 @@ model UserCompany {
 }
 
 model Department {
-<<<<<<< HEAD
-  id               String        @id @default(cuid())
-  companyId        String
-  branchId         String?
-  name             String
-  code             String?
-  description      String?
-  managerId        String?
-  monthlyBudget    Decimal?      @default(0) @db.Decimal(15, 2)
-  status           String        @default("ACTIVE")
-  isActive         Boolean       @default(true)
-  createdAt        DateTime      @default(now())
-  updatedAt        DateTime      @updatedAt
-  deletedAt        DateTime?
-
-  company          Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  branch           Branch?       @relation(fields: [branchId], references: [id], onDelete: SetNull)
-  manager          Employee?     @relation("DepartmentManager", fields: [managerId], references: [id])
-  employees        Employee[]    @relation("EmployeeDepartment")
-  designations     Designation[]
-=======
-  id            String        @id @default(cuid())
+  id            String    @id @default(cuid())
   companyId     String
   branchId      String?
   name          String
   code          String?
   description   String?
   managerId     String?
-  monthlyBudget Decimal?      @default(0) @db.Decimal(15, 2)
-  status        String        @default("ACTIVE")
-  isActive      Boolean       @default(true)
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
+  monthlyBudget Decimal?  @default(0) @db.Decimal(15, 2)
+  status        String    @default("ACTIVE")
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
   deletedAt     DateTime?
-  branches      branches?     @relation(fields: [branchId], references: [id])
-  company       Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  manager       Employee?     @relation("DepartmentManager", fields: [managerId], references: [id])
-  designations    Designation[]
+
+  company         Company                    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  branch          Branch?                    @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  manager         Employee?                  @relation("DepartmentManager", fields: [managerId], references: [id])
   employees       Employee[]                 @relation("EmployeeDepartment")
+  designations    Designation[]
   productMappings ProductDepartmentMapping[]
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
 
   @@unique([companyId, branchId, name])
   @@index([companyId])
@@ -233,30 +164,24 @@ model Department {
 }
 
 model Designation {
-  id           String      @id @default(cuid())
+  id           String    @id @default(cuid())
   companyId    String
   branchId     String?
   departmentId String?
   name         String
   code         String?
-  level        String?     @default("Mid-Level")
+  level        String?   @default("Mid-Level")
   description  String?
-  status       String      @default("ACTIVE")
-  isActive     Boolean     @default(true)
-  createdAt    DateTime    @default(now())
-  updatedAt    DateTime    @updatedAt
+  status       String    @default("ACTIVE")
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
   deletedAt    DateTime?
-<<<<<<< HEAD
 
-  company      Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  branch       Branch?     @relation(fields: [branchId], references: [id], onDelete: SetNull)
-  department   Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
-=======
-  branches     branches?   @relation(fields: [branchId], references: [id])
-  company      Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  departments  Department? @relation(fields: [departmentId], references: [id])
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
-  employees    Employee[]
+  company    Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  branch     Branch?     @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  department Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  employees  Employee[]
 
   @@unique([companyId, branchId, departmentId, name])
   @@index([companyId])
@@ -267,7 +192,6 @@ model Designation {
 }
 
 model Employee {
-<<<<<<< HEAD
   id                 String              @id @default(cuid())
   companyId          String
   userId             String?             @unique
@@ -320,59 +244,6 @@ model Employee {
   serviceAssignments ServiceAssignment[]
   workProgress       WorkProgress[]
   technician         Technician?
-=======
-  id                                           String              @id @default(cuid())
-  companyId                                    String
-  userId                                       String?             @unique
-  employeeCode                                 String
-  firstName                                    String
-  lastName                                     String
-  email                                        String
-  phone                                        String?
-  dateOfBirth                                  DateTime?
-  gender                                       Gender?
-  address                                      String?
-  city                                         String?
-  state                                        String?
-  country                                      String?
-  zipCode                                      String?
-  branchId                                     String?
-  departmentId                                 String?
-  designationId                                String?
-  managerId                                    String?
-  employmentType                               EmploymentType      @default(FULL_TIME)
-  joiningDate                                  DateTime
-  exitDate                                     DateTime?
-  basicSalary                                  Decimal             @default(0) @db.Decimal(15, 2)
-  bankName                                     String?
-  bankAccount                                  String?
-  bankIfsc                                     String?
-  panNumber                                    String?
-  aadharNumber                                 String?
-  emergencyContact                             String?
-  emergencyPhone                               String?
-  isActive                                     Boolean             @default(true)
-  createdAt                                    DateTime            @default(now())
-  updatedAt                                    DateTime            @updatedAt
-  deletedAt                                    DateTime?
-  attendance                                   Attendance[]
-  branches_branches_branchManagerIdToemployees branches[]          @relation("branches_branchManagerIdToemployees")
-  managedDepts                                 Department[]        @relation("DepartmentManager")
-  branches_employees_branchIdTobranches        branches?           @relation("employees_branchIdTobranches", fields: [branchId], references: [id])
-  company                                      Company             @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  department                                   Department?         @relation("EmployeeDepartment", fields: [departmentId], references: [id])
-  designation                                  Designation?        @relation(fields: [designationId], references: [id])
-  manager                                      Employee?           @relation("EmployeeManager", fields: [managerId], references: [id])
-  subordinates                                 Employee[]          @relation("EmployeeManager")
-  user                                         User?               @relation(fields: [userId], references: [id])
-  leave_balances                               leave_balances[]
-  approvedLeaves                               Leave[]             @relation("LeaveApprover")
-  leaves                                       Leave[]             @relation("EmployeeLeaves")
-  materialRequests                             MaterialRequest[]
-  payslips                                     Payslip[]
-  serviceAssignments                           ServiceAssignment[]
-  workProgress                                 WorkProgress[]
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
 
   @@unique([companyId, employeeCode])
   @@index([companyId])
@@ -381,11 +252,10 @@ model Employee {
 }
 
 model Attendance {
-  id         String           @id @default(cuid())
-  companyId  String
-  employeeId String
-  date       DateTime         @db.Date
-<<<<<<< HEAD
+  id              String           @id @default(cuid())
+  companyId       String
+  employeeId      String
+  date            DateTime         @db.Date
   checkIn         DateTime?
   checkOut        DateTime?
   lunchOut        DateTime?
@@ -399,19 +269,15 @@ model Attendance {
   locationLng     Float?
   locationAddress String?
   editHistory     Json?
-=======
-  checkIn    DateTime?
-  checkOut   DateTime?
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
-  status     AttendanceStatus @default(PRESENT)
-  workHours  Decimal?         @db.Decimal(5, 2)
-  overtime   Decimal?         @db.Decimal(5, 2)
-  notes      String?
-  location   String?
-  createdAt  DateTime         @default(now())
-  updatedAt  DateTime         @updatedAt
-  company    Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  employee   Employee         @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  status          AttendanceStatus @default(PRESENT)
+  workHours       Decimal?         @db.Decimal(5, 2)
+  overtime        Decimal?         @db.Decimal(5, 2)
+  notes           String?
+  location        String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  company         Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  employee        Employee         @relation(fields: [employeeId], references: [id], onDelete: Cascade)
 
   @@unique([employeeId, date])
   @@index([companyId])
@@ -421,39 +287,21 @@ model Attendance {
 }
 
 model LeaveType {
-<<<<<<< HEAD
-  id              String   @id @default(cuid())
+  id              String         @id @default(cuid())
   companyId       String
   name            String
   code            String
-  daysAllowed     Int      @default(0)
-  isCarryForward  Boolean  @default(false)
-  maxCarryForward Int      @default(0)
-  isPaid          Boolean  @default(true)
+  daysAllowed     Int            @default(0)
+  isCarryForward  Boolean        @default(false)
+  maxCarryForward Int            @default(0)
+  isPaid          Boolean        @default(true)
   description     String?
-  isActive        Boolean  @default(true)
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
-  company         Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  isActive        Boolean        @default(true)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  company         Company        @relation(fields: [companyId], references: [id], onDelete: Cascade)
   leaves          Leave[]
   leaveBalances   LeaveBalance[]
-=======
-  id              String           @id @default(cuid())
-  companyId       String
-  name            String
-  code            String
-  daysAllowed     Int              @default(0)
-  isCarryForward  Boolean          @default(false)
-  maxCarryForward Int              @default(0)
-  isPaid          Boolean          @default(true)
-  description     String?
-  isActive        Boolean          @default(true)
-  createdAt       DateTime         @default(now())
-  updatedAt       DateTime         @updatedAt
-  leave_balances  leave_balances[]
-  company         Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  leaves          Leave[]
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
 
   @@unique([companyId, code])
   @@index([companyId])
@@ -485,11 +333,7 @@ model Leave {
   createdAt       DateTime    @default(now())
   updatedAt       DateTime    @updatedAt
   approver        Employee?   @relation("LeaveApprover", fields: [approverId], references: [id])
-<<<<<<< HEAD
   branch          Branch?     @relation("BranchLeaves", fields: [branchId], references: [id])
-=======
-  branches        branches?   @relation(fields: [branchId], references: [id])
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
   company         Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
   employee        Employee    @relation("EmployeeLeaves", fields: [employeeId], references: [id], onDelete: Cascade)
   leaveType       LeaveType   @relation(fields: [leaveTypeId], references: [id])
@@ -501,20 +345,19 @@ model Leave {
   @@map("leaves")
 }
 
-<<<<<<< HEAD
 model LeaveBalance {
-  id                 String    @id @default(cuid())
+  id                 String   @id @default(cuid())
   companyId          String
   employeeId         String
   leaveTypeId        String
-  leaveYear          Int       @default(2026)
-  allocatedDays      Decimal   @default(0) @db.Decimal(5, 2)
-  usedDays           Decimal   @default(0) @db.Decimal(5, 2)
-  pendingDays        Decimal   @default(0) @db.Decimal(5, 2)
-  carriedForwardDays Decimal   @default(0) @db.Decimal(5, 2)
-  remainingDays      Decimal   @default(0) @db.Decimal(5, 2)
-  createdAt          DateTime  @default(now())
-  updatedAt          DateTime  @updatedAt
+  leaveYear          Int      @default(2026)
+  allocatedDays      Decimal  @default(0) @db.Decimal(5, 2)
+  usedDays           Decimal  @default(0) @db.Decimal(5, 2)
+  pendingDays        Decimal  @default(0) @db.Decimal(5, 2)
+  carriedForwardDays Decimal  @default(0) @db.Decimal(5, 2)
+  remainingDays      Decimal  @default(0) @db.Decimal(5, 2)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
 
   company   Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
   employee  Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
@@ -548,10 +391,8 @@ model Holiday {
   @@map("holidays")
 }
 
-=======
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
 model Customer {
-  id                 String           @id @default(cuid())
+  id                 String            @id @default(cuid())
   companyId          String
   name               String
   email              String?
@@ -563,17 +404,14 @@ model Customer {
   country            String?
   zipCode            String?
   taxNumber          String?
-  creditLimit        Decimal          @default(0) @db.Decimal(15, 2)
-  outstandingBalance Decimal          @default(0) @db.Decimal(15, 2)
+  creditLimit        Decimal           @default(0) @db.Decimal(15, 2)
+  outstandingBalance Decimal           @default(0) @db.Decimal(15, 2)
   notes              String?
-<<<<<<< HEAD
   contacts           CustomerContact[]
-=======
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
-  isActive           Boolean          @default(true)
-  createdAt          DateTime         @default(now())
-  updatedAt          DateTime         @updatedAt
-  company            Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  isActive           Boolean           @default(true)
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+  company            Company           @relation(fields: [companyId], references: [id], onDelete: Cascade)
   invoices           Invoice[]
   leads              Lead[]
   payments           Payment[]
@@ -639,18 +477,17 @@ model Sales {
 }
 
 model Quotation {
-  id              String          @id @default(cuid())
-  companyId       String
-  customerId      String
-  quotationNumber String
-  quotationDate   DateTime        @db.Date
-  validUntil      DateTime?       @db.Date
-  status          SalesStatus     @default(DRAFT)
-  subtotal        Decimal         @default(0) @db.Decimal(15, 2)
-  taxAmount       Decimal         @default(0) @db.Decimal(15, 2)
-  discount        Decimal         @default(0) @db.Decimal(15, 2)
-  total           Decimal         @default(0) @db.Decimal(15, 2)
-<<<<<<< HEAD
+  id                String          @id @default(cuid())
+  companyId         String
+  customerId        String
+  quotationNumber   String
+  quotationDate     DateTime        @db.Date
+  validUntil        DateTime?       @db.Date
+  status            SalesStatus     @default(DRAFT)
+  subtotal          Decimal         @default(0) @db.Decimal(15, 2)
+  taxAmount         Decimal         @default(0) @db.Decimal(15, 2)
+  discount          Decimal         @default(0) @db.Decimal(15, 2)
+  total             Decimal         @default(0) @db.Decimal(15, 2)
   terms             String?
   notes             String?
   quotationType     String?         @default("Providing")
@@ -666,16 +503,11 @@ model Quotation {
   paymentTerms      String?
   serviceOrderId    String?
   createdAt         DateTime        @default(now())
-=======
-  terms           String?
-  notes           String?
-  createdAt       DateTime        @default(now())
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
-  updatedAt       DateTime        @updatedAt
-  items           QuotationItem[]
-  company         Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  customer        Customer        @relation(fields: [customerId], references: [id])
-  salesOrders     SalesOrder[]
+  updatedAt         DateTime        @updatedAt
+  items             QuotationItem[]
+  company           Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customer          Customer        @relation(fields: [customerId], references: [id])
+  salesOrders       SalesOrder[]
 
   @@unique([companyId, quotationNumber])
   @@index([companyId])
@@ -894,17 +726,16 @@ model ServiceEnquiry {
 }
 
 model ServiceRequest {
-<<<<<<< HEAD
-  id                 String              @id @default(cuid())
+  id                 String                  @id @default(cuid())
   companyId          String
   customerId         String?
   serviceCategoryId  String?
   requestNumber      String
-  requestDate        DateTime            @db.Date
-  requiredDate       DateTime?           @db.Date
-  status             ServiceStatus       @default(OPEN)
-  queueStatus        String              @default("PENDING")
-  priority           Priority            @default(MEDIUM)
+  requestDate        DateTime                @db.Date
+  requiredDate       DateTime?               @db.Date
+  status             ServiceStatus           @default(OPEN)
+  queueStatus        String                  @default("PENDING")
+  priority           Priority                @default(MEDIUM)
   description        String
   location           String?
   customerName       String?
@@ -916,8 +747,8 @@ model ServiceRequest {
   equipmentName      String?
   serialNumber       String?
   preferredTime      String?
-  requestSource      String?             @default("CUSTOMER_PORTAL")
-  submittedBy        String?             @default("Customer")
+  requestSource      String?                 @default("CUSTOMER_PORTAL")
+  submittedBy        String?                 @default("Customer")
   assignedToName     String?
   rejectionReason    String?
   moreInfoMessage    String?
@@ -926,61 +757,17 @@ model ServiceRequest {
   slaDueDate         DateTime?
   closedAt           DateTime?
   notes              String?
-  createdAt          DateTime            @default(now())
-  updatedAt          DateTime            @updatedAt
+  createdAt          DateTime                @default(now())
+  updatedAt          DateTime                @updatedAt
   serviceAssignments ServiceAssignment[]
   serviceCompletions ServiceCompletion[]
   enquiries          ServiceEnquiry[]
   histories          ServiceRequestHistory[]
-  company            Company             @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  customer           Customer?           @relation(fields: [customerId], references: [id])
-  serviceCategory    ServiceCategory?    @relation(fields: [serviceCategoryId], references: [id])
-  sla                SLA?                @relation(fields: [slaId], references: [id])
+  company            Company                 @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customer           Customer?               @relation(fields: [customerId], references: [id])
+  serviceCategory    ServiceCategory?        @relation(fields: [serviceCategoryId], references: [id])
+  sla                SLA?                    @relation(fields: [slaId], references: [id])
   workOrders         WorkOrder[]
-=======
-  id                        String                      @id @default(cuid())
-  companyId                 String
-  customerId                String?
-  serviceCategoryId         String?
-  requestNumber             String
-  requestDate               DateTime                    @db.Date
-  requiredDate              DateTime?                   @db.Date
-  status                    ServiceStatus               @default(OPEN)
-  priority                  Priority                    @default(MEDIUM)
-  description               String
-  location                  String?
-  slaId                     String?
-  slaDueDate                DateTime?
-  closedAt                  DateTime?
-  notes                     String?
-  createdAt                 DateTime                    @default(now())
-  updatedAt                 DateTime                    @updatedAt
-  assignedToName            String?
-  companyName               String?
-  contactPerson             String?
-  customerName              String?
-  email                     String?
-  equipmentName             String?
-  internalNotes             String?
-  moreInfoMessage           String?
-  phoneNumber               String?
-  preferredTime             String?
-  queueStatus               String                      @default("PENDING")
-  rejectionReason           String?
-  requestSource             String?                     @default("CUSTOMER_PORTAL")
-  serialNumber              String?
-  serviceType               String?
-  submittedBy               String?                     @default("Customer")
-  serviceAssignments        ServiceAssignment[]
-  serviceCompletions        ServiceCompletion[]
-  enquiries                 ServiceEnquiry[]
-  service_request_histories service_request_histories[]
-  company                   Company                     @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  customer                  Customer?                   @relation(fields: [customerId], references: [id])
-  serviceCategory           ServiceCategory?            @relation(fields: [serviceCategoryId], references: [id])
-  sla                       SLA?                        @relation(fields: [slaId], references: [id])
-  workOrders                WorkOrder[]
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
 
   @@unique([companyId, requestNumber])
   @@index([companyId])
@@ -990,7 +777,6 @@ model ServiceRequest {
   @@map("service_requests")
 }
 
-<<<<<<< HEAD
 model ServiceRequestHistory {
   id               String         @id @default(cuid())
   serviceRequestId String
@@ -1005,8 +791,6 @@ model ServiceRequestHistory {
   @@map("service_request_histories")
 }
 
-=======
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
 model ServiceAssignment {
   id               String         @id @default(cuid())
   companyId        String
@@ -1027,20 +811,19 @@ model ServiceAssignment {
 }
 
 model WorkOrder {
-<<<<<<< HEAD
-  id               String          @id @default(cuid())
+  id               String            @id @default(cuid())
   companyId        String
   serviceRequestId String?
   employeeId       String?
   customerSite     String?
   orderNumber      String
-  orderDate        DateTime        @db.Date
-  assignedDate     DateTime?       @db.Date
-  scheduledDate    DateTime?       @db.Date
-  completedDate    DateTime?       @db.Date
-  status           WorkOrderStatus @default(PENDING)
-  priority         Priority        @default(MEDIUM)
-  progress         Int             @default(0)
+  orderDate        DateTime          @db.Date
+  assignedDate     DateTime?         @db.Date
+  scheduledDate    DateTime?         @db.Date
+  completedDate    DateTime?         @db.Date
+  status           WorkOrderStatus   @default(PENDING)
+  priority         Priority          @default(MEDIUM)
+  progress         Int               @default(0)
   description      String
   acceptedAt       DateTime?
   rejectedAt       DateTime?
@@ -1050,55 +833,19 @@ model WorkOrder {
   verifiedById     String?
   verifiedAt       DateTime?
   reworkRemarks    String?
-  estimatedHours   Decimal?        @db.Decimal(8, 2)
-  actualHours      Decimal?        @db.Decimal(8, 2)
-  laborCost        Decimal         @default(0) @db.Decimal(15, 2)
-  materialCost     Decimal         @default(0) @db.Decimal(15, 2)
-  totalCost        Decimal         @default(0) @db.Decimal(15, 2)
+  estimatedHours   Decimal?          @db.Decimal(8, 2)
+  actualHours      Decimal?          @db.Decimal(8, 2)
+  laborCost        Decimal           @default(0) @db.Decimal(15, 2)
+  materialCost     Decimal           @default(0) @db.Decimal(15, 2)
+  totalCost        Decimal           @default(0) @db.Decimal(15, 2)
   notes            String?
-  createdAt        DateTime        @default(now())
-  updatedAt        DateTime        @updatedAt
-  company          Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  serviceRequest   ServiceRequest? @relation(fields: [serviceRequestId], references: [id])
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  company          Company           @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  serviceRequest   ServiceRequest?   @relation(fields: [serviceRequestId], references: [id])
   workProgress     WorkProgress[]
   workCompletions  WorkCompletion[]
   schedules        ServiceSchedule[]
-=======
-  id               String             @id @default(cuid())
-  companyId        String
-  serviceRequestId String?
-  orderNumber      String
-  orderDate        DateTime           @db.Date
-  scheduledDate    DateTime?          @db.Date
-  completedDate    DateTime?          @db.Date
-  status           WorkOrderStatus    @default(PENDING)
-  priority         Priority           @default(MEDIUM)
-  description      String
-  estimatedHours   Decimal?           @db.Decimal(8, 2)
-  actualHours      Decimal?           @db.Decimal(8, 2)
-  laborCost        Decimal            @default(0) @db.Decimal(15, 2)
-  materialCost     Decimal            @default(0) @db.Decimal(15, 2)
-  totalCost        Decimal            @default(0) @db.Decimal(15, 2)
-  notes            String?
-  createdAt        DateTime           @default(now())
-  updatedAt        DateTime           @updatedAt
-  acceptedAt       DateTime?
-  assignedDate     DateTime?          @db.Date
-  customerSite     String?
-  employeeId       String?
-  progress         Int                @default(0)
-  rejectedAt       DateTime?
-  rejectionReason  String?
-  reworkRemarks    String?
-  startedAt        DateTime?
-  submittedAt      DateTime?
-  verifiedAt       DateTime?
-  verifiedById     String?
-  work_completions work_completions[]
-  company          Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  serviceRequest   ServiceRequest?    @relation(fields: [serviceRequestId], references: [id])
-  workProgress     WorkProgress[]
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
 
   @@unique([companyId, orderNumber])
   @@index([companyId])
@@ -1113,18 +860,11 @@ model WorkProgress {
   employeeId         String?
   date               DateTime  @db.Date
   hoursWorked        Decimal   @default(0) @db.Decimal(8, 2)
-<<<<<<< HEAD
   progressPercentage Int       @default(0)
-=======
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
   description        String
   materials          String?
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
-<<<<<<< HEAD
-=======
-  progressPercentage Int       @default(0)
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
   employee           Employee? @relation(fields: [employeeId], references: [id])
   workOrder          WorkOrder @relation(fields: [workOrderId], references: [id], onDelete: Cascade)
 
@@ -1132,7 +872,6 @@ model WorkProgress {
   @@map("work_progress")
 }
 
-<<<<<<< HEAD
 model WorkCompletion {
   id                    String    @id @default(cuid())
   companyId             String
@@ -1159,7 +898,7 @@ model WorkCompletion {
 }
 
 model ServiceSchedule {
-  id                 String    @id @default(cuid())
+  id                 String            @id @default(cuid())
   companyId          String
   scheduleNumber     String
   workOrderId        String
@@ -1168,13 +907,13 @@ model ServiceSchedule {
   customerName       String?
   customerContact    String?
   serviceType        String?
-  scheduledDate      DateTime  @db.Date
+  scheduledDate      DateTime          @db.Date
   startTime          String
   endTime            String
   serviceLocation    String?
-  priority           String    @default("MEDIUM")
+  priority           String            @default("MEDIUM")
   instructions       String?
-  status             String    @default("Scheduled")
+  status             String            @default("Scheduled")
   createdAt          DateTime          @default(now())
   updatedAt          DateTime          @updatedAt
   workOrder          WorkOrder         @relation(fields: [workOrderId], references: [id], onDelete: Cascade)
@@ -1226,8 +965,6 @@ model Technician {
   @@map("technicians")
 }
 
-=======
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
 model ServiceCompletion {
   id               String         @id @default(cuid())
   serviceRequestId String
@@ -1598,19 +1335,14 @@ model Payroll {
 
 model Payslip {
   id               String        @id @default(cuid())
-<<<<<<< HEAD
   payslipNumber    String?
   companyId        String
   branchId         String?
-=======
-  companyId        String
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
   payrollId        String
   employeeId       String
   month            Int
   year             Int
   basicSalary      Decimal       @default(0) @db.Decimal(15, 2)
-<<<<<<< HEAD
   hra              Decimal       @default(0) @db.Decimal(15, 2)
   da               Decimal       @default(0) @db.Decimal(15, 2)
   otherAllowances  Decimal       @default(0) @db.Decimal(15, 2)
@@ -1620,16 +1352,12 @@ model Payslip {
   esi              Decimal       @default(0) @db.Decimal(15, 2)
   lopDeduction     Decimal       @default(0) @db.Decimal(15, 2)
   otherDeductions  Decimal       @default(0) @db.Decimal(15, 2)
-=======
-  grossSalary      Decimal       @default(0) @db.Decimal(15, 2)
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
   totalDeductions  Decimal       @default(0) @db.Decimal(15, 2)
   netSalary        Decimal       @default(0) @db.Decimal(15, 2)
   workingDays      Int           @default(0)
   presentDays      Int           @default(0)
   paidLeaves       Int           @default(0)
   unpaidLeaves     Int           @default(0)
-<<<<<<< HEAD
   absentDays       Int           @default(0)
   halfDays         Int           @default(0)
   overtimeHours    Decimal       @default(0) @db.Decimal(5, 2)
@@ -1637,43 +1365,15 @@ model Payslip {
   paymentStatus    String        @default("PENDING")
   paymentReference String?
   generatedAt      DateTime      @default(now())
-  paidAt           DateTime?
-  paidBy           String?
-  notes            String?
-  createdAt       DateTime      @default(now())
-  updatedAt       DateTime      @updatedAt
-  items           PayslipItem[]
-  company         Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  employee        Employee      @relation(fields: [employeeId], references: [id])
-  payroll         Payroll       @relation(fields: [payrollId], references: [id], onDelete: Cascade)
-=======
-  status           String        @default("DRAFT")
   paidAt           DateTime?
   paidBy           String?
   notes            String?
   createdAt        DateTime      @default(now())
   updatedAt        DateTime      @updatedAt
-  absentDays       Int           @default(0)
-  branchId         String?
-  da               Decimal       @default(0) @db.Decimal(15, 2)
-  esi              Decimal       @default(0) @db.Decimal(15, 2)
-  generatedAt      DateTime      @default(now())
-  halfDays         Int           @default(0)
-  hra              Decimal       @default(0) @db.Decimal(15, 2)
-  lopDeduction     Decimal       @default(0) @db.Decimal(15, 2)
-  otherAllowances  Decimal       @default(0) @db.Decimal(15, 2)
-  otherDeductions  Decimal       @default(0) @db.Decimal(15, 2)
-  overtimeAmount   Decimal       @default(0) @db.Decimal(15, 2)
-  overtimeHours    Decimal       @default(0) @db.Decimal(5, 2)
-  paymentReference String?
-  paymentStatus    String        @default("PENDING")
-  payslipNumber    String?
-  pf               Decimal       @default(0) @db.Decimal(15, 2)
   items            PayslipItem[]
   company          Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
   employee         Employee      @relation(fields: [employeeId], references: [id])
   payroll          Payroll       @relation(fields: [payrollId], references: [id], onDelete: Cascade)
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
 
   @@unique([payrollId, employeeId])
   @@index([companyId])
@@ -1934,130 +1634,6 @@ model CompanySettings {
 
   @@map("company_settings")
 }
-<<<<<<< HEAD
-=======
-
-model branches {
-  id                                            String        @id
-  branchCode                                    String
-  branchName                                    String
-  companyId                                     String
-  branchType                                    String        @default("BRANCH")
-  location                                      String
-  address                                       String?
-  contactNumber                                 String?
-  email                                         String?
-  branchManagerId                               String?
-  status                                        String        @default("Active")
-  isActive                                      Boolean       @default(true)
-  createdAt                                     DateTime      @default(now())
-  updatedAt                                     DateTime
-  deletedAt                                     DateTime?
-  employees_branches_branchManagerIdToemployees Employee?     @relation("branches_branchManagerIdToemployees", fields: [branchManagerId], references: [id])
-  companies                                     Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  departments                                   Department[]
-  designations                                  Designation[]
-  employees_employees_branchIdTobranches        Employee[]    @relation("employees_branchIdTobranches")
-  holidays                                      holidays[]
-  leaves                                        Leave[]
-
-  @@unique([companyId, branchCode])
-  @@index([companyId])
-  @@index([status])
-}
-
-model holidays {
-  id               String    @id
-  companyId        String
-  branchId         String?
-  name             String
-  date             DateTime  @db.Date
-  type             String    @default("Public")
-  applicableBranch String?   @default("All Branches")
-  description      String?
-  status           String    @default("Active")
-  createdAt        DateTime  @default(now())
-  updatedAt        DateTime
-  branches         branches? @relation(fields: [branchId], references: [id])
-  companies        Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
-
-  @@index([companyId])
-  @@index([date])
-}
-
-model leave_balances {
-  id                 String    @id
-  companyId          String
-  employeeId         String
-  leaveTypeId        String
-  leaveYear          Int       @default(2026)
-  allocatedDays      Decimal   @default(0) @db.Decimal(5, 2)
-  usedDays           Decimal   @default(0) @db.Decimal(5, 2)
-  pendingDays        Decimal   @default(0) @db.Decimal(5, 2)
-  carriedForwardDays Decimal   @default(0) @db.Decimal(5, 2)
-  remainingDays      Decimal   @default(0) @db.Decimal(5, 2)
-  createdAt          DateTime  @default(now())
-  updatedAt          DateTime
-  companies          Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  employees          Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
-  leave_types        LeaveType @relation(fields: [leaveTypeId], references: [id], onDelete: Cascade)
-
-  @@unique([employeeId, leaveTypeId, leaveYear])
-  @@index([companyId])
-  @@index([employeeId])
-  @@index([leaveYear])
-}
-
-model password_reset_tokens {
-  id        String    @id
-  userId    String
-  tokenHash String
-  expiresAt DateTime
-  usedAt    DateTime?
-  createdAt DateTime  @default(now())
-  users     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([tokenHash])
-  @@index([userId])
-}
-
-model service_request_histories {
-  id               String         @id
-  serviceRequestId String
-  previousStatus   String?
-  newStatus        String
-  changedBy        String?
-  remarks          String?
-  createdAt        DateTime       @default(now())
-  service_requests ServiceRequest @relation(fields: [serviceRequestId], references: [id], onDelete: Cascade)
-
-  @@index([serviceRequestId])
-}
-
-model work_completions {
-  id                    String    @id
-  companyId             String
-  workOrderId           String
-  employeeId            String
-  completionDescription String
-  partsUsed             String?
-  completionNotes       String?
-  beforePhotos          String[]  @default([])
-  afterPhotos           String[]  @default([])
-  status                String    @default("PENDING_VERIFICATION")
-  submittedAt           DateTime  @default(now())
-  verifiedById          String?
-  verifiedAt            DateTime?
-  reworkRemarks         String?
-  createdAt             DateTime  @default(now())
-  updatedAt             DateTime
-  work_orders           WorkOrder @relation(fields: [workOrderId], references: [id], onDelete: Cascade)
-
-  @@index([companyId])
-  @@index([employeeId])
-  @@index([workOrderId])
-}
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
 
 enum Role {
   SUPER_ADMIN
@@ -2121,11 +1697,6 @@ enum WorkOrderStatus {
   REWORK_REQUESTED
   COMPLETED
   CANCELLED
-  ASSIGNED
-  ACCEPTED
-  REJECTED
-  PENDING_VERIFICATION
-  REWORK_REQUESTED
 }
 
 enum Priority {
@@ -2181,7 +1752,6 @@ enum AttendanceStatus {
   WORK_FROM_HOME
 }
 
-<<<<<<< HEAD
 model Branch {
   id              String    @id @default(cuid())
   branchCode      String
@@ -2199,13 +1769,13 @@ model Branch {
   updatedAt       DateTime  @updatedAt
   deletedAt       DateTime?
 
-  company         Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  branchManager   Employee? @relation("BranchManager", fields: [branchManagerId], references: [id], onDelete: SetNull)
-  departments     Department[]
-  designations    Designation[]
-  employees       Employee[]    @relation("BranchEmployees")
-  leaves          Leave[]       @relation("BranchLeaves")
-  holidays        Holiday[]
+  company       Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  branchManager Employee?     @relation("BranchManager", fields: [branchManagerId], references: [id], onDelete: SetNull)
+  departments   Department[]
+  designations  Designation[]
+  employees     Employee[]    @relation("BranchEmployees")
+  leaves        Leave[]       @relation("BranchLeaves")
+  holidays      Holiday[]
 
   @@unique([companyId, branchCode])
   @@index([companyId])
@@ -2214,7 +1784,7 @@ model Branch {
 }
 
 model WarrantyClaim {
-  id                 String                 @id @default(cuid())
+  id                 String    @id @default(cuid())
   companyId          String
   claimNumber        String
   customerId         String?
@@ -2233,20 +1803,20 @@ model WarrantyClaim {
   warrantyExpiryDate DateTime?
   warrantyDuration   String?
   warrantyType       String?
-  warrantyStatus     String                 @default("ACTIVE")
+  warrantyStatus     String    @default("ACTIVE")
   defectCategory     String
   defectDescription  String?
-  claimDate          DateTime               @default(now())
+  claimDate          DateTime  @default(now())
   customerComplaint  String?
-  productImages      String[]               @default([])
+  productImages      String[]  @default([])
   invoiceProof       String?
   remarks            String?
   inspectionRemarks  String?
-  status             String                 @default("SUBMITTED")
-  createdAt          DateTime               @default(now())
-  updatedAt          DateTime               @updatedAt
+  status             String    @default("SUBMITTED")
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
 
-  history            WarrantyClaimHistory[]
+  history WarrantyClaimHistory[]
 
   @@unique([companyId, claimNumber])
   @@index([companyId])
@@ -2255,14 +1825,14 @@ model WarrantyClaim {
 }
 
 model WarrantyClaimHistory {
-  id              String        @id @default(cuid())
+  id              String   @id @default(cuid())
   warrantyClaimId String
   status          String
   updatedBy       String?
   remarks         String?
-  updatedAt       DateTime      @default(now())
+  updatedAt       DateTime @default(now())
 
-  warrantyClaim   WarrantyClaim @relation(fields: [warrantyClaimId], references: [id], onDelete: Cascade)
+  warrantyClaim WarrantyClaim @relation(fields: [warrantyClaimId], references: [id], onDelete: Cascade)
 
   @@index([warrantyClaimId])
   @@map("warranty_claim_history")
@@ -2300,29 +1870,29 @@ model Warranty {
 }
 
 model AmcContract {
-  id                 String              @id @default(cuid())
+  id                 String    @id @default(cuid())
   companyId          String
   amcId              String
   customerId         String?
   customerName       String
-  contractType       String              @default("Comprehensive")
+  contractType       String    @default("Comprehensive")
   serviceType        String
   startDate          DateTime
   endDate            DateTime
-  contractAmount     Float               @default(0)
-  totalVisits        Int                 @default(4)
-  completedVisits    Int                 @default(0)
-  remainingVisits    Int                 @default(4)
+  contractAmount     Float     @default(0)
+  totalVisits        Int       @default(4)
+  completedVisits    Int       @default(0)
+  remainingVisits    Int       @default(4)
   nextServiceDate    DateTime?
-  status             String              @default("Active")
+  status             String    @default("Active")
   description        String?
   contractDocument   String?
   previousContractId String?
-  createdAt          DateTime            @default(now())
-  updatedAt          DateTime            @updatedAt
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
 
-  visits             AmcVisit[]
-  renewals           AmcRenewalHistory[]
+  visits   AmcVisit[]
+  renewals AmcRenewalHistory[]
 
   @@unique([companyId, amcId])
   @@index([companyId])
@@ -2332,25 +1902,25 @@ model AmcContract {
 }
 
 model AmcVisit {
-  id                  String      @id @default(cuid())
-  companyId           String
-  visitNumber         String
-  amcContractId       String
-  customerId          String?
-  serviceType         String
-  scheduledDate       DateTime
-  assignedTechnicianId String?
+  id                     String    @id @default(cuid())
+  companyId              String
+  visitNumber            String
+  amcContractId          String
+  customerId             String?
+  serviceType            String
+  scheduledDate          DateTime
+  assignedTechnicianId   String?
   assignedTechnicianName String?
-  status              String      @default("Scheduled")
-  workDescription     String?
-  technicianRemarks   String?
-  sparePartsUsed      String?
-  serviceReport       String?
-  completedDate       DateTime?
-  createdAt           DateTime    @default(now())
-  updatedAt           DateTime    @updatedAt
+  status                 String    @default("Scheduled")
+  workDescription        String?
+  technicianRemarks      String?
+  sparePartsUsed         String?
+  serviceReport          String?
+  completedDate          DateTime?
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
 
-  amcContract         AmcContract @relation(fields: [amcContractId], references: [id], onDelete: Cascade)
+  amcContract AmcContract @relation(fields: [amcContractId], references: [id], onDelete: Cascade)
 
   @@unique([companyId, visitNumber])
   @@index([companyId])
@@ -2360,14 +1930,14 @@ model AmcVisit {
 }
 
 model AmcRenewalHistory {
-  id            String      @id @default(cuid())
+  id            String   @id @default(cuid())
   companyId     String
   amcContractId String
   renewedToId   String
-  renewedAt     DateTime    @default(now())
+  renewedAt     DateTime @default(now())
   remarks       String?
 
-  amcContract   AmcContract @relation(fields: [amcContractId], references: [id], onDelete: Cascade)
+  amcContract AmcContract @relation(fields: [amcContractId], references: [id], onDelete: Cascade)
 
   @@index([companyId])
   @@index([amcContractId])
@@ -2400,21 +1970,21 @@ model SparePart {
 }
 
 model StockAdjustment {
-  id               String   @id @default(cuid())
-  companyId        String
-  adjustmentId     String
-  partId           String
-  partName         String
-  previousStock    Int
-  actualStock      Int
-  adjustmentQty    Int
-  adjustmentType   String
-  reason           String?
-  approvedBy       String?
-  remarks          String?
-  adjustmentDate   DateTime @default(now())
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
+  id             String   @id @default(cuid())
+  companyId      String
+  adjustmentId   String
+  partId         String
+  partName       String
+  previousStock  Int
+  actualStock    Int
+  adjustmentQty  Int
+  adjustmentType String
+  reason         String?
+  approvedBy     String?
+  remarks        String?
+  adjustmentDate DateTime @default(now())
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   @@unique([companyId, adjustmentId])
   @@index([companyId])
@@ -2450,21 +2020,21 @@ model ServicePartUsage {
 }
 
 model StockIn {
-  id           String   @id @default(cuid())
-  companyId    String
-  grnNo        String
-  date         DateTime @default(now())
-  supplier     String
-  partId       String?
-  partName     String
-  category     String?
-  quantity     Int
-  unitPrice    Float    @default(0)
-  totalValue   Float    @default(0)
-  status       String   @default("Received")
-  notes        String?
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id         String   @id @default(cuid())
+  companyId  String
+  grnNo      String
+  date       DateTime @default(now())
+  supplier   String
+  partId     String?
+  partName   String
+  category   String?
+  quantity   Int
+  unitPrice  Float    @default(0)
+  totalValue Float    @default(0)
+  status     String   @default("Received")
+  notes      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 
   @@unique([companyId, grnNo])
   @@index([companyId])
@@ -2636,36 +2206,36 @@ enum IntegrationStatus {
 }
 
 model Integration {
-  id                   String            @id @default(cuid())
-  companyId            String
-  code                 String
-  name                 String
-  category             String
-  type                 String
-  description          String?
-  providerName         String?
-  apiUrl               String?
-  authType             String?           @default("NONE")
-  encryptedApiKey      String?
-  clientId             String?
+  id                    String            @id @default(cuid())
+  companyId             String
+  code                  String
+  name                  String
+  category              String
+  type                  String
+  description           String?
+  providerName          String?
+  apiUrl                String?
+  authType              String?           @default("NONE")
+  encryptedApiKey       String?
+  clientId              String?
   encryptedClientSecret String?
-  encryptedAccessToken String?
-  webhookUrl           String?
-  connectionSettings   Json?
-  status               IntegrationStatus @default(PENDING_REVIEW)
-  lastTestStatus       String?
-  lastTestedAt         DateTime?
-  lastExecutionStatus  String?
-  lastExecutedAt       DateTime?
-  createdBy            String
-  updatedBy            String
-  approvedBy           String?
-  approvedAt           DateTime?
-  rejectedBy           String?
-  rejectedAt           DateTime?
-  rejectionReason      String?
-  createdAt            DateTime          @default(now())
-  updatedAt            DateTime          @updatedAt
+  encryptedAccessToken  String?
+  webhookUrl            String?
+  connectionSettings    Json?
+  status                IntegrationStatus @default(PENDING_REVIEW)
+  lastTestStatus        String?
+  lastTestedAt          DateTime?
+  lastExecutionStatus   String?
+  lastExecutedAt        DateTime?
+  createdBy             String
+  updatedBy             String
+  approvedBy            String?
+  approvedAt            DateTime?
+  rejectedBy            String?
+  rejectedAt            DateTime?
+  rejectionReason       String?
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
 
   statusHistory   IntegrationStatusHistory[]
   executionLogs   IntegrationExecutionLog[]
@@ -2680,14 +2250,14 @@ model Integration {
 }
 
 model IntegrationStatusHistory {
-  id             String            @id @default(cuid())
+  id             String             @id @default(cuid())
   integrationId  String
   companyId      String
   previousStatus IntegrationStatus?
   newStatus      IntegrationStatus
   changedBy      String
   reason         String?
-  createdAt      DateTime          @default(now())
+  createdAt      DateTime           @default(now())
 
   integration Integration @relation(fields: [integrationId], references: [id], onDelete: Cascade)
 
@@ -2697,17 +2267,17 @@ model IntegrationStatusHistory {
 }
 
 model IntegrationExecutionLog {
-  id            String   @id @default(cuid())
-  integrationId String
-  companyId     String
-  executedBy    String
-  status        String
-  httpStatus    Int?
-  durationMs    Int?
-  idempotencyKey String?
+  id              String   @id @default(cuid())
+  integrationId   String
+  companyId       String
+  executedBy      String
+  status          String
+  httpStatus      Int?
+  durationMs      Int?
+  idempotencyKey  String?
   responseSummary String?
-  errorMessage  String?
-  createdAt     DateTime @default(now())
+  errorMessage    String?
+  createdAt       DateTime @default(now())
 
   integration Integration @relation(fields: [integrationId], references: [id], onDelete: Cascade)
 
@@ -2979,7 +2549,8 @@ model AttendanceRegularization {
   @@index([companyId])
   @@index([employeeId])
   @@map("attendance_regularizations")
-=======
+}
+
 model Brand {
   id          String    @id @default(cuid())
   companyId   String
@@ -3035,52 +2606,52 @@ model Subcategory {
 }
 
 model Product {
-  id                     String                     @id @default(cuid())
-  companyId              String
-  sku                    String
-  name                   String
-  brandId                String?
-  categoryId             String?
-  subcategoryId          String?
-  productType            String                     @default("Goods")
-  status                 String                     @default("Active")
-  description            String?
-  modelNumber            String?
-  manufacturer           String?
-  size                   String?
-  color                  String?
-  material               String?
-  weightKg               Decimal?                   @db.Decimal(10, 3)
-  dimensions             String?
-  uom                    String                     @default("PCS")
-  warrantyMonths         Int?                       @default(0)
-  technicalSpecs         Json?
-  costPrice              Decimal                    @default(0) @db.Decimal(15, 2)
-  sellingPrice           Decimal                    @default(0) @db.Decimal(15, 2)
-  mrp                    Decimal                    @default(0) @db.Decimal(15, 2)
-  wholesalePrice         Decimal?                   @db.Decimal(15, 2)
-  retailPrice            Decimal?                   @db.Decimal(15, 2)
-  dealerPrice            Decimal?                   @db.Decimal(15, 2)
-  minSellingPrice        Decimal?                   @db.Decimal(15, 2)
-  discountPercent        Decimal?                   @default(0) @db.Decimal(5, 2)
-  hsnCode                String?
-  gstRate                Decimal                    @default(18) @db.Decimal(5, 2)
-  taxInclusive           Boolean                    @default(false)
-  barcode                String                     @unique
-  mpn                    String?
-  alternateCode          String?
-  imageUrl               String?
-  isCommon               Boolean                    @default(false)
-  createdAt              DateTime                   @default(now())
-  updatedAt              DateTime                   @updatedAt
-  deletedAt              DateTime?
-  company                Company                    @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  brand                  Brand?                     @relation(fields: [brandId], references: [id])
-  category               Category?                  @relation(fields: [categoryId], references: [id])
-  subcategory            Subcategory?               @relation(fields: [subcategoryId], references: [id])
-  variants               ProductVariant[]
-  departmentMappings     ProductDepartmentMapping[]
-  media                  ProductMedia[]
+  id                 String                     @id @default(cuid())
+  companyId          String
+  sku                String
+  name               String
+  brandId            String?
+  categoryId         String?
+  subcategoryId      String?
+  productType        String                     @default("Goods")
+  status             String                     @default("Active")
+  description        String?
+  modelNumber        String?
+  manufacturer       String?
+  size               String?
+  color              String?
+  material           String?
+  weightKg           Decimal?                   @db.Decimal(10, 3)
+  dimensions         String?
+  uom                String                     @default("PCS")
+  warrantyMonths     Int?                       @default(0)
+  technicalSpecs     Json?
+  costPrice          Decimal                    @default(0) @db.Decimal(15, 2)
+  sellingPrice       Decimal                    @default(0) @db.Decimal(15, 2)
+  mrp                Decimal                    @default(0) @db.Decimal(15, 2)
+  wholesalePrice     Decimal?                   @db.Decimal(15, 2)
+  retailPrice        Decimal?                   @db.Decimal(15, 2)
+  dealerPrice        Decimal?                   @db.Decimal(15, 2)
+  minSellingPrice    Decimal?                   @db.Decimal(15, 2)
+  discountPercent    Decimal?                   @default(0) @db.Decimal(5, 2)
+  hsnCode            String?
+  gstRate            Decimal                    @default(18) @db.Decimal(5, 2)
+  taxInclusive       Boolean                    @default(false)
+  barcode            String                     @unique
+  mpn                String?
+  alternateCode      String?
+  imageUrl           String?
+  isCommon           Boolean                    @default(false)
+  createdAt          DateTime                   @default(now())
+  updatedAt          DateTime                   @updatedAt
+  deletedAt          DateTime?
+  company            Company                    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  brand              Brand?                     @relation(fields: [brandId], references: [id])
+  category           Category?                  @relation(fields: [categoryId], references: [id])
+  subcategory        Subcategory?               @relation(fields: [subcategoryId], references: [id])
+  variants           ProductVariant[]
+  departmentMappings ProductDepartmentMapping[]
+  media              ProductMedia[]
 
   @@unique([companyId, sku])
   @@index([companyId])
@@ -3152,5 +2723,4 @@ model ProductMedia {
 
   @@index([productId])
   @@map("product_media")
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
 }

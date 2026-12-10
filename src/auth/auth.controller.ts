@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-import { Body, Controller, Get, HttpCode, HttpStatus, Post, Req } from '@nestjs/common';
-=======
-import { Body, Get, Controller, HttpCode, HttpStatus, Post, Query } from '@nestjs/common';
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
+import { Body, Controller, Get, HttpCode, HttpStatus, Post, Query, Req } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { AuthenticatedUser } from '../common/interfaces/api-response.interface';
@@ -67,7 +63,6 @@ export class AuthController {
   }
 
   @Public()
-<<<<<<< HEAD
   @Post('employee/login')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Employee login with Login ID/Employee Code and temporary/permanent password' })
@@ -87,13 +82,14 @@ export class AuthController {
     // Support authenticated bearer token as well as token from header
     const userId = currentUserId || req.user?.id || req.user?.sub;
     return this.authService.changePassword(userId, dto);
-=======
+  }
+
+  @Public()
   @Post('demo-login')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Development-only demo login for seeded accounts' })
   demoLogin(@Body() body: { email: string; role?: string }) {
     return this.authService.demoLogin(body.email, body.role);
->>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
   }
 
   @Public()
@@ -128,11 +124,4 @@ export class AuthController {
     return this.authService.resetPassword(dto);
   }
 
-  @Public()
-  @Get('me')
-  @ApiOperation({ summary: 'Get current authenticated user and employee profile' })
-  getMe(@CurrentUser('userId') currentUserId: string, @Req() req: any) {
-    const userId = currentUserId || req.user?.id || req.user?.sub;
-    return this.authService.getMe(userId);
-  }
 }

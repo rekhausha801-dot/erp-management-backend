@@ -1,4 +1,11 @@
-import { IsString, IsNotEmpty, IsOptional, IsEmail, IsIn } from 'class-validator';
+import {
+  IsBoolean,
+  IsEmail,
+  IsIn,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+} from 'class-validator';
 
 export class CreateBranchDto {
   @IsString()
@@ -93,5 +100,10 @@ export class UpdateBranchDto {
   @IsOptional()
   @IsIn(['Active', 'Inactive'])
   status?: string;
+}
+
+export class UpdateBranchStatusDto {
+  @IsBoolean()
+  isActive: boolean;
 }
 

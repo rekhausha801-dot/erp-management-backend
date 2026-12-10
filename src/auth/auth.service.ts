@@ -69,7 +69,19 @@ export class AuthService {
   async getMe(userId: string, companyId: string, role: string) {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
-      select: { id: true, email: true, firstName: true, lastName: true, isActive: true },
+      select: {
+        id: true,
+        email: true,
+        firstName: true,
+        lastName: true,
+        isActive: true,
+        employee: {
+          include: { department: true, designation: true },
+        },
+        companies: {
+          include: { company: true },
+        },
+      },
     });
     if (!user || !user.isActive) {
       throw new UnauthorizedException('Invalid credentials');
@@ -100,6 +112,8 @@ export class AuthService {
         lastName: user.lastName,
         role,
         companyId,
+        employee: user.employee,
+        companies: user.companies,
       },
       allowedModules: roleModules[String(role).toUpperCase()] || [],
     };
@@ -610,27 +624,6 @@ export class AuthService {
 
     await this.saveRefreshToken(user.id, tokens.refreshToken);
     return tokens;
-  }
-
-  async getMe(userId: string) {
-    const user = await this.prisma.user.findUnique({
-      where: { id: userId },
-      include: {
-        employee: {
-          include: { department: true, designation: true },
-        },
-        companies: {
-          include: { company: true },
-        },
-      },
-    });
-
-    if (!user) {
-      throw new NotFoundException('User not found');
-    }
-
-    const { password, refreshToken, ...safeUser } = user;
-    return safeUser;
   }
 
   private async generateTokens(payload: JwtPayload): Promise<AuthTokens> {
