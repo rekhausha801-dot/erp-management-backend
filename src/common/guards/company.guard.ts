@@ -26,6 +26,9 @@ export class CompanyGuard implements CanActivate {
     }
 
     const request = context.switchToHttp().getRequest();
+    if (request.url?.includes('/auth/me')) {
+      return true;
+    }
     const user = request.user;
     if (!user) {
       return true;

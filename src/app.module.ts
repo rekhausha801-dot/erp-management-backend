@@ -11,6 +11,8 @@ import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
 import { AuthModule } from './auth/auth.module';
 import { CompaniesModule } from './companies/companies.module';
+import { BranchesModule } from './branches/branches.module';
+import { AuditModule } from './audit/audit.module';
 import { UsersModule } from './users/users.module';
 import { EmployeesModule } from './employees/employees.module';
 import { AttendanceModule } from './attendance/attendance.module';
@@ -32,6 +34,7 @@ import { NotificationsModule } from './notifications/notifications.module';
 import { ChatModule } from './chat/chat.module';
 import { ReportsModule } from './reports/reports.module';
 import { SettingsModule } from './settings/settings.module';
+import { ProductsModule } from './products/products.module';
 
 @Module({
   imports: [
@@ -42,6 +45,8 @@ import { SettingsModule } from './settings/settings.module';
     PrismaModule,
     AuthModule,
     CompaniesModule,
+    BranchesModule,
+    AuditModule,
     UsersModule,
     EmployeesModule,
     AttendanceModule,
@@ -63,6 +68,7 @@ import { SettingsModule } from './settings/settings.module';
     ChatModule,
     ReportsModule,
     SettingsModule,
+    ProductsModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },

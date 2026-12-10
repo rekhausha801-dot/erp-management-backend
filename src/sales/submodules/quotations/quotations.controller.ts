@@ -1,3 +1,5 @@
+import { Roles } from '../../../common/decorators/roles.decorator';
+import { Role } from '../../../common/enums/role.enum';
 import {
   Body,
   Controller,
@@ -17,6 +19,7 @@ import { QuotationsService } from './quotations.service';
 
 @ApiTags('Sales - Quotations')
 @ApiBearerAuth()
+@Roles(Role.SUPER_ADMIN, Role.ADMIN, Role.SUPERVISOR, Role.ACCOUNTANT)
 @Controller('sales/quotations')
 export class QuotationsController {
   constructor(private readonly quotationsService: QuotationsService) {}

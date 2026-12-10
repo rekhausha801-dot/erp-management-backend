@@ -1,3 +1,5 @@
+import { Roles } from '../../../common/decorators/roles.decorator';
+import { Role } from '../../../common/enums/role.enum';
 import {
   Body,
   Controller,
@@ -18,6 +20,7 @@ import {
 
 @ApiTags('Sales - Invoices')
 @ApiBearerAuth()
+@Roles(Role.SUPER_ADMIN, Role.ADMIN, Role.SUPERVISOR, Role.ACCOUNTANT)
 @Controller('sales/invoices')
 export class SalesInvoicesController {
   constructor(private readonly salesInvoicesService: SalesInvoicesService) {}

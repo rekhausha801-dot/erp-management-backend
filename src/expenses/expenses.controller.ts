@@ -1,3 +1,5 @@
+import { Roles } from '../common/decorators/roles.decorator';
+import { Role } from '../common/enums/role.enum';
 import {
   Body,
   Controller,
@@ -16,6 +18,7 @@ import { ExpensesService } from './expenses.service';
 
 @ApiTags('Expenses')
 @ApiBearerAuth()
+@Roles(Role.SUPER_ADMIN, Role.ADMIN, Role.ACCOUNTANT)
 @Controller('expenses')
 export class ExpensesController {
   constructor(private readonly expensesService: ExpensesService) {}

@@ -1,5 +1,6 @@
 import {
   ConflictException,
+  NotImplementedException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -143,6 +144,13 @@ export class EmployeesService {
     });
   }
 
+  async registerBiometric(companyId: string, id: string, _credentialId: string) {
+    await this.findOne(companyId, id);
+    throw new NotImplementedException(
+      'Biometric registration is disabled until biometric columns are added to the Employee database schema.',
+    );
+  }
+
   async remove(companyId: string, id: string) {
     await this.findOne(companyId, id);
     return this.prisma.employee.update({
@@ -152,8 +160,8 @@ export class EmployeesService {
   }
 
   async createDepartment(companyId: string, dto: CreateDepartmentDto) {
-    const existing = await this.prisma.department.findUnique({
-      where: { companyId_name: { companyId, name: dto.name } },
+    const existing = await this.prisma.department.findFirst({
+      where: { companyId, branchId: null, name: dto.name },
     });
     if (existing) {
       throw new ConflictException('Department already exists');
@@ -171,8 +179,8 @@ export class EmployeesService {
   }
 
   async createDesignation(companyId: string, dto: CreateDesignationDto) {
-    const existing = await this.prisma.designation.findUnique({
-      where: { companyId_name: { companyId, name: dto.name } },
+    const existing = await this.prisma.designation.findFirst({
+      where: { companyId, branchId: null, departmentId: null, name: dto.name },
     });
     if (existing) {
       throw new ConflictException('Designation already exists');
