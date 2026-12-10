@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
+  IsBoolean,
   IsDateString,
   IsNotEmpty,
   IsNumber,
@@ -8,10 +9,15 @@ import {
 } from 'class-validator';
 
 export class CreateLeaveDto {
-  @ApiProperty()
+  @ApiPropertyOptional()
+  @IsOptional()
   @IsString()
-  @IsNotEmpty()
-  employeeId: string;
+  employeeId?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  branchId?: string;
 
   @ApiProperty()
   @IsString()
@@ -28,14 +34,35 @@ export class CreateLeaveDto {
   @IsNotEmpty()
   endDate: string;
 
-  @ApiProperty({ example: 3 })
+  @ApiPropertyOptional({ example: 3 })
+  @IsOptional()
   @IsNumber()
-  totalDays: number;
+  totalDays?: number;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsBoolean()
+  isHalfDay?: boolean;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  halfDaySession?: string;
 
   @ApiProperty()
   @IsString()
   @IsNotEmpty()
   reason: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  attachment?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  contactNumber?: string;
 
   @ApiPropertyOptional()
   @IsOptional()
@@ -58,8 +85,70 @@ export class CreateLeaveTypeDto {
   @IsNumber()
   daysAllowed: number;
 
+  @ApiPropertyOptional({ example: 5 })
+  @IsOptional()
+  @IsNumber()
+  maxConsecutiveDays?: number;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsBoolean()
+  isCarryForward?: boolean;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsNumber()
+  maxCarryForward?: number;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsBoolean()
+  isPaid?: boolean;
+
   @ApiPropertyOptional()
   @IsOptional()
   @IsString()
   description?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsBoolean()
+  isActive?: boolean;
+}
+
+export class CreateHolidayDto {
+  @ApiProperty()
+  @IsString()
+  @IsNotEmpty()
+  name: string;
+
+  @ApiProperty({ example: '2026-12-25' })
+  @IsDateString()
+  @IsNotEmpty()
+  date: string;
+
+  @ApiPropertyOptional({ example: 'Public' })
+  @IsOptional()
+  @IsString()
+  type?: string;
+
+  @ApiPropertyOptional({ example: 'All Branches' })
+  @IsOptional()
+  @IsString()
+  applicableBranch?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  branchId?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  description?: string;
+
+  @ApiPropertyOptional({ example: 'Active' })
+  @IsOptional()
+  @IsString()
+  status?: string;
 }

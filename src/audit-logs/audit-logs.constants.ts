@@ -1,0 +1,42 @@
+export const AUDIT_MODULES = [
+  'Company Management',
+  'Branch Management',
+  'User Management',
+  'Employee Management',
+  'Role & Permissions',
+  'Attendance',
+  'Leave Management',
+  'Payroll',
+  'Service Requests',
+  'Service Management',
+  'AMC & Contracts',
+  'Inventory',
+  'Supplier Management',
+  'Customer Management',
+  'Finance',
+  'Tax Settings',
+  'Notification Settings',
+  'Integrations',
+  'Import / Export',
+  'Authentication',
+] as const;
+
+export const AUDIT_ACTIONS = [
+  'CREATE',
+  'UPDATE',
+  'DELETE',
+  'VIEW',
+  'LOGIN',
+  'LOGOUT',
+  'APPROVE',
+  'REJECT',
+  'EXPORT',
+  'IMPORT',
+  'STATUS_CHANGE',
+  'PASSWORD_CHANGE',
+  'PERMISSION_CHANGE',
+  'FAILED_LOGIN',
+  'ACCESS_DENIED',
+] as const;
+
+export const AUDIT_STATUSES = ['SUCCESS', 'FAILED', 'WARNING', 'BLOCKED'] as const;

@@ -33,9 +33,20 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(app, swaggerConfig);
   SwaggerModule.setup('api/docs', app, document);
 
-  await app.listen(port);
-  logger.log(`ERP Backend running on http://localhost:${port}/${apiPrefix}`);
-  logger.log(`Swagger docs available at http://localhost:${port}/api/docs`);
+  try {
+    await app.listen(port);
+    logger.log(`ERP Backend running on http://localhost:${port}/${apiPrefix}`);
+    logger.log(`Swagger docs available at http://localhost:${port}/api/docs`);
+  } catch (error: any) {
+    if (error.code === 'EADDRINUSE') {
+      logger.warn(`Port ${port} is in use. Retrying on port 5001...`);
+      await app.listen(5001);
+      logger.log(`ERP Backend running on http://localhost:5001/${apiPrefix}`);
+      logger.log(`Swagger docs available at http://localhost:5001/api/docs`);
+    } else {
+      throw error;
+    }
+  }
 }
 
 bootstrap();

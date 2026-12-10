@@ -6,9 +6,7 @@ import {
   IsNumber,
   IsDateString,
   IsNotEmpty,
-  MinLength,
   MaxLength,
-  IsPhoneNumber,
 } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
@@ -33,81 +31,156 @@ export enum Gender {
 }
 
 export class CreateEmployeeDto {
-  @ApiProperty({ example: 'EMP001', description: 'Unique employee code' })
+  @ApiPropertyOptional({ example: 'EMP-001', description: 'Employee code (auto-generated if omitted)' })
+  @IsOptional()
   @IsString()
-  @IsNotEmpty()
   @MaxLength(50)
-  employeeCode: string;
+  employeeCode?: string;
 
-  @ApiProperty({ example: 'John', description: 'First name of the employee' })
+  @ApiPropertyOptional({ example: 'EMP-001', description: 'Alternative alias for employeeCode' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(50)
+  employeeId?: string;
+
+  @ApiProperty({ example: 'Ramesh', description: 'First name of the employee' })
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
   firstName: string;
 
-  @ApiProperty({ example: 'Doe', description: 'Last name of the employee' })
+  @ApiPropertyOptional({ example: 'Kumar', description: 'Last name of the employee' })
+  @IsOptional()
   @IsString()
-  @IsNotEmpty()
   @MaxLength(100)
-  lastName: string;
+  lastName?: string;
 
-  @ApiProperty({ example: 'john.doe@company.com', description: 'Employee email address' })
+  @ApiPropertyOptional({ example: 'Ramesh Kumar', description: 'Full name of employee (convenience field)' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  fullName?: string;
+
+  @ApiProperty({ example: 'ramesh.kumar@servicepro.com', description: 'Employee email address' })
   @IsEmail()
   @IsNotEmpty()
   email: string;
 
-  @ApiPropertyOptional({ example: '+919876543210', description: 'Employee phone number' })
+  @ApiPropertyOptional({ example: '+91 98401 23456', description: 'Employee phone number' })
   @IsOptional()
   @IsString()
-  @MaxLength(20)
+  @MaxLength(30)
   phone?: string;
 
   @ApiPropertyOptional({ enum: Gender, description: 'Employee gender' })
   @IsOptional()
-  @IsEnum(Gender)
-  gender?: Gender;
+  gender?: Gender | string;
 
-  @ApiPropertyOptional({ example: '1990-01-15', description: 'Date of birth (YYYY-MM-DD)' })
+  @ApiPropertyOptional({ example: '1992-05-14', description: 'Date of birth (YYYY-MM-DD)' })
   @IsOptional()
   @IsDateString()
   dateOfBirth?: string;
 
-  @ApiProperty({ example: '2023-01-01', description: 'Date of hire (YYYY-MM-DD)' })
+  @ApiPropertyOptional({ example: '2026-01-01', description: 'Date of joining / hiring (YYYY-MM-DD)' })
+  @IsOptional()
   @IsDateString()
-  @IsNotEmpty()
-  hireDate: string;
+  joiningDate?: string;
 
-  @ApiPropertyOptional({ example: 'uuid-department-id', description: 'Department ID' })
+  @ApiPropertyOptional({ example: '2026-01-01', description: 'Alternative for joiningDate' })
+  @IsOptional()
+  @IsDateString()
+  hireDate?: string;
+
+  @ApiPropertyOptional({ example: 'cmwxii4eo000013qel8pw4p43', description: 'Company ID' })
+  @IsOptional()
+  @IsString()
+  companyId?: string;
+
+  @ApiPropertyOptional({ example: 'cmx0c3jzs0000dbui69llrxkf', description: 'Branch ID' })
+  @IsOptional()
+  @IsString()
+  branchId?: string;
+
+  @ApiPropertyOptional({ example: 'Chennai Branch', description: 'Branch name (alternative)' })
+  @IsOptional()
+  @IsString()
+  branchName?: string;
+
+  @ApiPropertyOptional({ example: 'cmx087o8v0001xg15puxiqhgi', description: 'Department ID' })
   @IsOptional()
   @IsString()
   departmentId?: string;
 
-  @ApiPropertyOptional({ example: 'uuid-designation-id', description: 'Designation ID' })
+  @ApiPropertyOptional({ example: 'Service', description: 'Department name (alternative)' })
+  @IsOptional()
+  @IsString()
+  departmentName?: string;
+
+  @ApiPropertyOptional({ example: 'cmx087ocv000hxg15qndk7dl6', description: 'Designation ID' })
   @IsOptional()
   @IsString()
   designationId?: string;
 
-  @ApiPropertyOptional({ example: 50000, description: 'Monthly salary in INR' })
+  @ApiPropertyOptional({ example: 'Technician', description: 'Designation name (alternative)' })
+  @IsOptional()
+  @IsString()
+  designationName?: string;
+
+  @ApiPropertyOptional({ example: 'uuid-reporting-manager-id', description: 'Reporting Manager ID' })
+  @IsOptional()
+  @IsString()
+  reportingManagerId?: string;
+
+  @ApiPropertyOptional({ example: 'uuid-manager-id', description: 'Manager ID (alternative)' })
+  @IsOptional()
+  @IsString()
+  managerId?: string;
+
+  @ApiPropertyOptional({ example: 45000, description: 'Basic monthly salary in INR' })
   @IsOptional()
   @IsNumber()
   @Type(() => Number)
   salary?: number;
 
-  @ApiProperty({ enum: EmployeeType, default: EmployeeType.FULL_TIME, description: 'Type of employment' })
-  @IsEnum(EmployeeType)
-  @IsNotEmpty()
-  employeeType: EmployeeType;
+  @ApiPropertyOptional({ example: 45000, description: 'Basic monthly salary (alternative)' })
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  basicSalary?: number;
+
+  @ApiPropertyOptional({ enum: EmployeeType, default: EmployeeType.FULL_TIME, description: 'Type of employment' })
+  @IsOptional()
+  employeeType?: EmployeeType | string;
+
+  @ApiPropertyOptional({ example: 'FULL_TIME', description: 'Employment type (alternative)' })
+  @IsOptional()
+  @IsString()
+  employmentType?: string;
 
   @ApiPropertyOptional({ enum: EmployeeStatus, default: EmployeeStatus.ACTIVE, description: 'Employee status' })
   @IsOptional()
-  @IsEnum(EmployeeStatus)
-  status?: EmployeeStatus;
+  status?: EmployeeStatus | string;
 
-  @ApiPropertyOptional({ example: '123 Main St, City, State 400001', description: 'Residential address' })
+  @ApiPropertyOptional({ example: '123 Anna Salai, Chennai', description: 'Residential address' })
   @IsOptional()
   @IsString()
   @MaxLength(500)
   address?: string;
+
+  @ApiPropertyOptional({ example: 'Chennai', description: 'City' })
+  @IsOptional()
+  @IsString()
+  city?: string;
+
+  @ApiPropertyOptional({ example: 'Tamil Nadu', description: 'State' })
+  @IsOptional()
+  @IsString()
+  state?: string;
+
+  @ApiPropertyOptional({ example: '600002', description: 'Zip / Postal Code' })
+  @IsOptional()
+  @IsString()
+  zipCode?: string;
 
   @ApiPropertyOptional({ example: 'Jane Doe - +919876543211', description: 'Emergency contact details' })
   @IsOptional()
@@ -115,17 +188,35 @@ export class CreateEmployeeDto {
   @MaxLength(200)
   emergencyContact?: string;
 
+  @ApiPropertyOptional({ example: '+919876543211', description: 'Emergency phone number' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(30)
+  emergencyPhone?: string;
+
   @ApiPropertyOptional({ example: '123456789012', description: 'Bank account number' })
   @IsOptional()
   @IsString()
   @MaxLength(50)
   bankAccountNumber?: string;
 
+  @ApiPropertyOptional({ example: '123456789012', description: 'Bank account number (alternative)' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(50)
+  bankAccount?: string;
+
   @ApiPropertyOptional({ example: 'State Bank of India', description: 'Bank name' })
   @IsOptional()
   @IsString()
   @MaxLength(100)
   bankName?: string;
+
+  @ApiPropertyOptional({ example: 'SBIN0001234', description: 'Bank IFSC Code' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(50)
+  bankIfsc?: string;
 
   @ApiPropertyOptional({ example: 'ABCDE1234F', description: 'PAN card number' })
   @IsOptional()

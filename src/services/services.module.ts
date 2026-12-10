@@ -17,6 +17,18 @@ import { ServiceCompletionController } from './submodules/service-completion/ser
 import { ServiceCompletionService } from './submodules/service-completion/service-completion.service';
 import { ServiceReportsController } from './submodules/service-reports/service-reports.controller';
 import { ServiceReportsService } from './submodules/service-reports/service-reports.service';
+import { ServiceSchedulesController } from './submodules/service-schedules/service-schedules.controller';
+import { ServiceSchedulesService } from './submodules/service-schedules/service-schedules.service';
+import { TechniciansController } from './submodules/technicians/technicians.controller';
+import { TechniciansService } from './submodules/technicians/technicians.service';
+import { WarrantyClaimsController } from './submodules/warranty-claims/warranty-claims.controller';
+import { WarrantyClaimsService } from './submodules/warranty-claims/warranty-claims.service';
+import { WarrantiesController } from './submodules/warranties/warranties.controller';
+import { WarrantiesService } from './submodules/warranties/warranties.service';
+import { AmcContractsController } from './submodules/amc/amc-contracts.controller';
+import { AmcContractsService } from './submodules/amc/amc-contracts.service';
+import { AmcVisitsController } from './submodules/amc/amc-visits.controller';
+import { AmcVisitsService } from './submodules/amc/amc-visits.service';
 
 @Module({
   controllers: [
@@ -29,6 +41,12 @@ import { ServiceReportsService } from './submodules/service-reports/service-repo
     WorkProgressController,
     ServiceCompletionController,
     ServiceReportsController,
+    ServiceSchedulesController,
+    TechniciansController,
+    WarrantyClaimsController,
+    WarrantiesController,
+    AmcContractsController,
+    AmcVisitsController,
   ],
   providers: [
     ServicesService,
@@ -40,6 +58,12 @@ import { ServiceReportsService } from './submodules/service-reports/service-repo
     WorkProgressService,
     ServiceCompletionService,
     ServiceReportsService,
+    ServiceSchedulesService,
+    TechniciansService,
+    WarrantyClaimsService,
+    WarrantiesService,
+    AmcContractsService,
+    AmcVisitsService,
   ],
   exports: [ServicesService],
 })

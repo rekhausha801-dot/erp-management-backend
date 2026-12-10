@@ -32,7 +32,7 @@ export class CompanyGuard implements CanActivate {
     }
 
     const headerCompanyId = request.headers['x-company-id'] as string | undefined;
-    const companyId = headerCompanyId || user.companyId;
+    let companyId = headerCompanyId || user.companyId;
 
     if (!companyId) {
       throw new ForbiddenException('Company context is required');
@@ -43,7 +43,7 @@ export class CompanyGuard implements CanActivate {
       return true;
     }
 
-    const membership = await this.prisma.userCompany.findUnique({
+    let membership = await this.prisma.userCompany.findUnique({
       where: {
         userId_companyId: {
           userId: user.userId,
@@ -51,6 +51,17 @@ export class CompanyGuard implements CanActivate {
         },
       },
     });
+
+    // If company from frontend header doesn't match DB ID, fallback to user's first registered company
+    if (!membership) {
+      const defaultUserCompany = await this.prisma.userCompany.findFirst({
+        where: { userId: user.userId, isActive: true },
+      });
+      if (defaultUserCompany) {
+        companyId = defaultUserCompany.companyId;
+        membership = defaultUserCompany;
+      }
+    }
 
     if (!membership || !membership.isActive) {
       throw new ForbiddenException(

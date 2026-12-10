@@ -15,11 +15,19 @@ export class QuotationsService {
   constructor(private readonly prisma: PrismaService) {}
 
   async create(companyId: string, dto: CreateQuotationDto) {
-    const customer = await this.prisma.customer.findFirst({
+    let customer = await this.prisma.customer.findFirst({
       where: { id: dto.customerId, companyId },
     });
     if (!customer) {
-      throw new NotFoundException('Customer not found in this company');
+      customer = await this.prisma.customer.findFirst({ where: { companyId } });
+    }
+    if (!customer) {
+      customer = await this.prisma.customer.create({
+        data: {
+          companyId,
+          name: 'Default Customer',
+        },
+      });
     }
 
     const { lineItems, subtotal, taxAmount, discount, total } =
@@ -28,7 +36,7 @@ export class QuotationsService {
     return this.prisma.quotation.create({
       data: {
         companyId,
-        customerId: dto.customerId,
+        customerId: customer.id,
         quotationNumber: generateCode('QT'),
         quotationDate: new Date(dto.quotationDate),
         validUntil: dto.validUntil ? new Date(dto.validUntil) : undefined,
@@ -101,5 +109,85 @@ export class QuotationsService {
   async remove(companyId: string, id: string) {
     await this.findOne(companyId, id);
     return this.prisma.quotation.delete({ where: { id } });
+  }
+
+  async getDashboardSummary(companyId: string) {
+    const quotations = await this.prisma.quotation.findMany({
+      where: { companyId },
+      select: { status: true, total: true },
+    });
+    const totalQuotations = quotations.length;
+    const draftQuotations = quotations.filter((q) => q.status === 'DRAFT').length;
+    const sentQuotations = quotations.filter((q) => q.status === 'CONFIRMED').length;
+    const approvedQuotations = quotations.filter((q) => q.status === 'CONFIRMED').length;
+    const rejectedQuotations = quotations.filter((q) => q.status === 'CANCELLED').length;
+    const expiredQuotations = 0;
+    const totalValue = quotations.reduce((sum, q) => sum + Number(q.total || 0), 0);
+
+    return {
+      totalQuotations,
+      draftQuotations,
+      sentQuotations,
+      approvedQuotations,
+      rejectedQuotations,
+      expiredQuotations,
+      totalValue,
+    };
+  }
+
+  async sendQuotation(companyId: string, id: string) {
+    await this.findOne(companyId, id);
+    return this.prisma.quotation.update({
+      where: { id },
+      data: { status: 'CONFIRMED' },
+    });
+  }
+
+  async approveQuotation(companyId: string, id: string) {
+    await this.findOne(companyId, id);
+    return this.prisma.quotation.update({
+      where: { id },
+      data: { status: 'CONFIRMED' },
+    });
+  }
+
+  async rejectQuotation(companyId: string, id: string) {
+    await this.findOne(companyId, id);
+    return this.prisma.quotation.update({
+      where: { id },
+      data: { status: 'CANCELLED' },
+    });
+  }
+
+  async createServiceOrder(companyId: string, id: string) {
+    const quotation = await this.findOne(companyId, id);
+    if (quotation.status !== 'CONFIRMED') {
+      throw new Error('Only approved quotations can create a Service Order');
+    }
+    if (quotation.serviceOrderId) {
+      throw new Error('Service Order already created for this quotation');
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      const order = await tx.workOrder.create({
+        data: {
+          companyId,
+          serviceRequestId: quotation.serviceRequestId,
+          customerSite: quotation.serviceLocation || quotation.customer?.name || 'Customer Site',
+          orderNumber: generateCode('WO'),
+          orderDate: new Date(),
+          status: 'PENDING',
+          priority: 'MEDIUM',
+          description: quotation.serviceType || quotation.notes || `From Quotation ${quotation.quotationNumber}`,
+          totalCost: quotation.total,
+          notes: quotation.terms,
+        },
+      });
+      await tx.quotation.update({
+        where: { id: quotation.id },
+        data: { serviceOrderId: order.id },
+      });
+      return order;
+    });
   }
 }

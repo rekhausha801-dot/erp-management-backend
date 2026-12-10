@@ -14,6 +14,7 @@ import { SalesReportsService } from './submodules/sales-reports/sales-reports.se
 
 @Module({
   controllers: [
+    QuotationsController,
     SalesController,
     QuotationsController,
     SalesOrdersController,

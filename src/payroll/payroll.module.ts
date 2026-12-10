@@ -1,10 +1,12 @@
 import { Module } from '@nestjs/common';
-import { PayrollController } from './payroll.controller';
 import { PayrollService } from './payroll.service';
+import { PayrollController } from './payroll.controller';
+import { PayslipService } from './payslip.service';
+import { PayslipController } from './payslip.controller';
 
 @Module({
-  controllers: [PayrollController],
-  providers: [PayrollService],
-  exports: [PayrollService],
+  controllers: [PayrollController, PayslipController],
+  providers: [PayrollService, PayslipService],
+  exports: [PayrollService, PayslipService],
 })
 export class PayrollModule {}

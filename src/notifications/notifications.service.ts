@@ -51,6 +51,20 @@ export class NotificationsService {
     return buildPaginatedResponse(items, total, page, limit);
   }
 
+  async getUnreadCount(companyId: string, userId: string) {
+    const count = await this.prisma.notification.count({
+      where: { companyId, recipientId: userId, isRead: false },
+    });
+    return { unreadCount: count };
+  }
+
+  async markAllRead(companyId: string, userId: string) {
+    return this.prisma.notification.updateMany({
+      where: { companyId, recipientId: userId, isRead: false },
+      data: { isRead: true, readAt: new Date() },
+    });
+  }
+
   async markRead(companyId: string, userId: string, id: string) {
     const notif = await this.prisma.notification.findFirst({
       where: { id, companyId, recipientId: userId },

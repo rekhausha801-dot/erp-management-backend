@@ -19,11 +19,19 @@ export class PurchasesService {
   constructor(private readonly prisma: PrismaService) {}
 
   async createOrder(companyId: string, dto: CreatePurchaseOrderDto) {
-    const supplier = await this.prisma.supplier.findFirst({
-      where: { id: dto.supplierId, companyId },
+    let supplier = await this.prisma.supplier.findFirst({
+      where: {
+        companyId,
+        OR: [{ id: dto.supplierId }, { name: dto.supplierId }],
+      },
     });
     if (!supplier) {
-      throw new NotFoundException('Supplier not found');
+      supplier = await this.prisma.supplier.create({
+        data: {
+          companyId,
+          name: dto.supplierId,
+        },
+      });
     }
 
     const { lineItems, subtotal, taxAmount, discount, total } =
@@ -87,11 +95,19 @@ export class PurchasesService {
   }
 
   async createInvoice(companyId: string, dto: CreatePurchaseInvoiceDto) {
-    const supplier = await this.prisma.supplier.findFirst({
-      where: { id: dto.supplierId, companyId },
+    let supplier = await this.prisma.supplier.findFirst({
+      where: {
+        companyId,
+        OR: [{ id: dto.supplierId }, { name: dto.supplierId }],
+      },
     });
     if (!supplier) {
-      throw new NotFoundException('Supplier not found');
+      supplier = await this.prisma.supplier.create({
+        data: {
+          companyId,
+          name: dto.supplierId,
+        },
+      });
     }
 
     const { lineItems, subtotal, taxAmount, discount, total } =

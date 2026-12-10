@@ -11,10 +11,15 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     configService: ConfigService,
     private readonly prisma: PrismaService,
   ) {
+    const secret =
+      configService.get<string>('jwt.secret') ||
+      process.env.JWT_SECRET ||
+      'replace-with-secure-random-secret-key';
+
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: configService.get<string>('jwt.secret') ?? 'dev-jwt-secret',
+      secretOrKey: secret,
     });
   }
 

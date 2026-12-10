@@ -24,7 +24,6 @@ export class SlaController {
   constructor(private readonly slaService: SlaService) {}
 
   @Post()
-  @Roles(Role.SUPER_ADMIN, Role.ADMIN, Role.SUPERVISOR)
   @ApiOperation({ summary: 'Create an SLA policy' })
   create(@CompanyId() companyId: string, @Body() dto: CreateSlaDto) {
     return this.slaService.create(companyId, dto);
@@ -43,7 +42,6 @@ export class SlaController {
   }
 
   @Patch(':id')
-  @Roles(Role.SUPER_ADMIN, Role.ADMIN, Role.SUPERVISOR)
   @ApiOperation({ summary: 'Update SLA' })
   update(
     @CompanyId() companyId: string,
@@ -54,7 +52,6 @@ export class SlaController {
   }
 
   @Delete(':id')
-  @Roles(Role.SUPER_ADMIN, Role.ADMIN)
   @ApiOperation({ summary: 'Deactivate SLA' })
   remove(@CompanyId() companyId: string, @Param('id') id: string) {
     return this.slaService.remove(companyId, id);

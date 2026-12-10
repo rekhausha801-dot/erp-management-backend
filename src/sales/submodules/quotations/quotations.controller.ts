@@ -27,6 +27,12 @@ export class QuotationsController {
     return this.quotationsService.create(companyId, dto);
   }
 
+  @Get('dashboard-summary')
+  @ApiOperation({ summary: 'Get quotation dashboard summary' })
+  getDashboardSummary(@CompanyId() companyId: string) {
+    return this.quotationsService.getDashboardSummary(companyId);
+  }
+
   @Get()
   @ApiOperation({ summary: 'List sales quotations' })
   findAll(@CompanyId() companyId: string, @Query() query: QuerySalesDto) {
@@ -47,6 +53,30 @@ export class QuotationsController {
     @Body('status') status: SalesStatus,
   ) {
     return this.quotationsService.updateStatus(companyId, id, status);
+  }
+
+  @Patch(':id/send')
+  @ApiOperation({ summary: 'Send quotation to customer' })
+  sendQuotation(@CompanyId() companyId: string, @Param('id') id: string) {
+    return this.quotationsService.sendQuotation(companyId, id);
+  }
+
+  @Patch(':id/approve')
+  @ApiOperation({ summary: 'Approve quotation' })
+  approveQuotation(@CompanyId() companyId: string, @Param('id') id: string) {
+    return this.quotationsService.approveQuotation(companyId, id);
+  }
+
+  @Patch(':id/reject')
+  @ApiOperation({ summary: 'Reject quotation' })
+  rejectQuotation(@CompanyId() companyId: string, @Param('id') id: string) {
+    return this.quotationsService.rejectQuotation(companyId, id);
+  }
+
+  @Post(':id/create-service-order')
+  @ApiOperation({ summary: 'Create service order from approved quotation' })
+  createServiceOrder(@CompanyId() companyId: string, @Param('id') id: string) {
+    return this.quotationsService.createServiceOrder(companyId, id);
   }
 
   @Delete(':id')

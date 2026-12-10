@@ -13,4 +13,33 @@ export class UpdateLeaveDto extends PartialType(CreateLeaveDto) {
   @IsOptional()
   @IsString()
   approverId?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  adminRemarks?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  rejectionReason?: string;
+}
+
+export class ApproveLeaveDto {
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  adminRemarks?: string;
+}
+
+export class RejectLeaveDto {
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  rejectionReason?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  adminRemarks?: string;
 }

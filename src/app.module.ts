@@ -28,10 +28,21 @@ import { FinanceModule } from './finance/finance.module';
 import { InvoicesModule } from './invoices/invoices.module';
 import { PaymentsModule } from './payments/payments.module';
 import { ExpensesModule } from './expenses/expenses.module';
+import { AuditLogsModule } from './audit-logs/audit-logs.module';
+import { CompanyCalendarModule } from './company-calendar/company-calendar.module';
+import { CustomerContactsModule } from './customer-contacts/customer-contacts.module';
+import { ServiceDashboardModule } from './service-dashboard/service-dashboard.module';
+import { ServiceEnquiriesModule } from './service-enquiries/service-enquiries.module';
+import { ImportExportModule } from './import-export/import-export.module';
+import { IntegrationsModule } from './integrations/integrations.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { ChatModule } from './chat/chat.module';
 import { ReportsModule } from './reports/reports.module';
 import { SettingsModule } from './settings/settings.module';
+import { RbacModule } from './rbac/rbac.module';
+import { BranchesModule } from './branches/branches.module';
+import { DepartmentsModule } from './modules/departments/departments.module';
+import { DesignationsModule } from './modules/designations/designations.module';
 
 @Module({
   imports: [
@@ -44,6 +55,9 @@ import { SettingsModule } from './settings/settings.module';
     CompaniesModule,
     UsersModule,
     EmployeesModule,
+    BranchesModule,
+    DepartmentsModule,
+    DesignationsModule,
     AttendanceModule,
     LeaveModule,
     CustomersModule,
@@ -59,10 +73,18 @@ import { SettingsModule } from './settings/settings.module';
     InvoicesModule,
     PaymentsModule,
     ExpensesModule,
+    AuditLogsModule,
+    CompanyCalendarModule,
+    CustomerContactsModule,
+    ServiceDashboardModule,
+    ServiceEnquiriesModule,
+    ImportExportModule,
+    IntegrationsModule,
     NotificationsModule,
     ChatModule,
     ReportsModule,
     SettingsModule,
+    RbacModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },

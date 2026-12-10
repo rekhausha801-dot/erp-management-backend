@@ -9,9 +9,13 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
+import * as crypto from 'crypto';
 import { Role } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { MailService } from '../common/services/mail.service';
 import { LoginDto } from './dto/login.dto';
+import { EmployeeLoginDto } from './dto/employee-login.dto';
+import { ChangePasswordDto } from './dto/change-password.dto';
 import { RegisterDto } from './dto/register.dto';
 import { RefreshTokenDto } from './dto/refresh-token.dto';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
@@ -24,6 +28,7 @@ export class AuthService {
     private readonly prisma: PrismaService,
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
+    private readonly mailService: MailService,
   ) {}
 
   async register(dto: RegisterDto) {
@@ -169,13 +174,225 @@ export class AuthService {
       user: {
         id: user.id,
         email: user.email,
+        loginId: user.loginId,
         firstName: user.firstName,
         lastName: user.lastName,
         companyId: selected.companyId,
         role: selected.role,
+        mustChangePassword: user.mustChangePassword,
       },
       tokens,
     };
+  }
+
+  /**
+   * Dedicated Employee Login with Employee ID / Login ID or Email
+   */
+  async employeeLogin(dto: EmployeeLoginDto) {
+    const search = dto.loginId.trim();
+
+    // Look up by loginId, email, or employeeCode
+    const user = await this.prisma.user.findFirst({
+      where: {
+        OR: [
+          { loginId: search },
+          { email: { equals: search, mode: 'insensitive' } },
+          { employee: { employeeCode: search } },
+        ],
+      },
+      include: {
+        employee: true,
+        companies: {
+          where: { isActive: true },
+          include: { company: true },
+        },
+      },
+    });
+
+    if (!user || !user.isActive) {
+      throw new UnauthorizedException('Invalid Login ID or Password');
+    }
+
+    if (user.employee && !user.employee.isActive) {
+      throw new UnauthorizedException('Employee account is inactive. Please contact your administrator.');
+    }
+
+    const passwordValid = await bcrypt.compare(dto.password, user.password);
+    if (!passwordValid) {
+      throw new UnauthorizedException('Invalid Login ID or Password');
+    }
+
+    const activeCompanies = user.companies.filter((uc) => uc.company.isActive);
+    const selected = dto.companyId
+      ? activeCompanies.find((uc) => uc.companyId === dto.companyId)
+      : activeCompanies[0];
+
+    const companyId = selected?.companyId || user.employee?.companyId;
+    const role = selected?.role || Role.EMPLOYEE;
+
+    const tokens = await this.generateTokens({
+      sub: user.id,
+      email: user.email,
+      companyId,
+      role,
+    });
+
+    await this.prisma.user.update({
+      where: { id: user.id },
+      data: {
+        lastLoginAt: new Date(),
+        refreshToken: await bcrypt.hash(tokens.refreshToken, 10),
+      },
+    });
+
+    return {
+      mustChangePassword: user.mustChangePassword,
+      user: {
+        id: user.id,
+        email: user.email,
+        loginId: user.loginId || user.employee?.employeeCode,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        employeeId: user.employee?.id,
+        employeeCode: user.employee?.employeeCode,
+        companyId,
+        role,
+        mustChangePassword: user.mustChangePassword,
+      },
+      tokens,
+    };
+  }
+
+  /**
+   * Mandatory password change on first login or user self-service change password
+   */
+  async changePassword(userId: string, dto: ChangePasswordDto) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+    });
+
+    if (!user) {
+      throw new NotFoundException('User account not found');
+    }
+
+    const isMatch = await bcrypt.compare(dto.currentPassword, user.password);
+    if (!isMatch) {
+      throw new BadRequestException('Current temporary password does not match');
+    }
+
+    if (dto.currentPassword === dto.newPassword) {
+      throw new BadRequestException('New password must be different from the temporary password');
+    }
+
+    const hashedPassword = await bcrypt.hash(dto.newPassword, 12);
+
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: {
+        password: hashedPassword,
+        mustChangePassword: false,
+        refreshToken: null,
+      },
+    });
+
+    return {
+      success: true,
+      message: 'Password changed successfully. You can now access your ERP workspace.',
+    };
+  }
+
+  async forgotPassword(dto: ForgotPasswordDto) {
+    const input = dto.email.trim();
+    const user = await this.prisma.user.findFirst({
+      where: {
+        OR: [
+          { email: { equals: input, mode: 'insensitive' } },
+          { loginId: input },
+          { employee: { employeeCode: input } },
+        ],
+      },
+      include: { employee: true },
+    });
+
+    // Do not reveal whether an email exists for security
+    if (!user || !user.isActive) {
+      return {
+        message: 'If the account exists, a secure password reset link has been sent to the registered email.',
+      };
+    }
+
+    const rawToken = crypto.randomBytes(32).toString('hex');
+    const tokenHash = crypto.createHash('sha256').update(rawToken).digest('hex');
+    const expiresAt = new Date(Date.now() + 15 * 60 * 1000); // 15 mins
+
+    // Invalidate previous tokens
+    await this.prisma.passwordResetToken.deleteMany({
+      where: { userId: user.id },
+    });
+
+    await this.prisma.passwordResetToken.create({
+      data: {
+        userId: user.id,
+        tokenHash,
+        expiresAt,
+      },
+    });
+
+    await this.mailService.sendPasswordResetLink({
+      to: user.email,
+      employeeName: `${user.firstName} ${user.lastName}`.trim(),
+      resetToken: rawToken,
+    });
+
+    return {
+      message: 'If the account exists, a secure password reset link has been sent to the registered email.',
+    };
+  }
+
+  async resetPassword(dto: ResetPasswordDto) {
+    const tokenHash = crypto.createHash('sha256').update(dto.token).digest('hex');
+
+    const resetRecord = await this.prisma.passwordResetToken.findFirst({
+      where: {
+        tokenHash,
+        usedAt: null,
+        expiresAt: { gt: new Date() },
+      },
+      include: { user: true },
+    });
+
+    if (!resetRecord || !resetRecord.user) {
+      throw new BadRequestException('Password reset link is invalid or has expired.');
+    }
+
+    const hashedPassword = await bcrypt.hash(dto.newPassword, 12);
+
+    await this.prisma.$transaction([
+      this.prisma.user.update({
+        where: { id: resetRecord.userId },
+        data: {
+          password: hashedPassword,
+          mustChangePassword: false,
+          refreshToken: null,
+        },
+      }),
+      this.prisma.passwordResetToken.update({
+        where: { id: resetRecord.id },
+        data: { usedAt: new Date() },
+      }),
+    ]);
+
+    return { message: 'Password reset successful. You may now log in with your new password.' };
+  }
+
+  async logout(userId: string) {
+    if (userId) {
+      await this.prisma.user.update({
+        where: { id: userId },
+        data: { refreshToken: null },
+      });
+    }
+    return { message: 'Logged out successfully' };
   }
 
   async refreshToken(dto: RefreshTokenDto) {
@@ -202,83 +419,54 @@ export class AuthService {
     }
 
     const targetCompanyId = dto.companyId ?? payload.companyId;
-    const membership = await this.prisma.userCompany.findUnique({
-      where: {
-        userId_companyId: {
-          userId: user.id,
-          companyId: targetCompanyId,
-        },
-      },
-    });
+    let role = payload.role;
 
-    if (!membership || !membership.isActive) {
-      throw new ForbiddenException('No access to requested company');
+    if (targetCompanyId) {
+      const membership = await this.prisma.userCompany.findUnique({
+        where: {
+          userId_companyId: {
+            userId: user.id,
+            companyId: targetCompanyId,
+          },
+        },
+      });
+
+      if (!membership || !membership.isActive) {
+        throw new ForbiddenException('No access to requested company');
+      }
+      role = membership.role;
     }
 
     const tokens = await this.generateTokens({
       sub: user.id,
       email: user.email,
       companyId: targetCompanyId,
-      role: membership.role,
+      role,
     });
 
     await this.saveRefreshToken(user.id, tokens.refreshToken);
     return tokens;
   }
 
-  async logout(userId: string) {
-    await this.prisma.user.update({
-      where: { id: userId },
-      data: { refreshToken: null },
-    });
-    return { message: 'Logged out successfully' };
-  }
-
-  async forgotPassword(dto: ForgotPasswordDto) {
+  async getMe(userId: string) {
     const user = await this.prisma.user.findUnique({
-      where: { email: dto.email },
-    });
-    if (!user) {
-      return {
-        message: 'If that email exists, a password reset token has been generated',
-      };
-    }
-
-    const resetToken = await this.jwtService.signAsync(
-      { sub: user.id, email: user.email, purpose: 'password-reset' },
-      {
-        secret: this.configService.get<string>('jwt.secret'),
-        expiresIn: '15m',
+      where: { id: userId },
+      include: {
+        employee: {
+          include: { department: true, designation: true },
+        },
+        companies: {
+          include: { company: true },
+        },
       },
-    );
-
-    return {
-      message: 'Password reset token generated',
-      resetToken,
-    };
-  }
-
-  async resetPassword(dto: ResetPasswordDto) {
-    let payload: { sub: string; purpose?: string };
-    try {
-      payload = await this.jwtService.verifyAsync(dto.token, {
-        secret: this.configService.get<string>('jwt.secret'),
-      });
-    } catch {
-      throw new BadRequestException('Invalid or expired reset token');
-    }
-
-    if (payload.purpose !== 'password-reset') {
-      throw new BadRequestException('Invalid reset token');
-    }
-
-    const hashedPassword = await bcrypt.hash(dto.newPassword, 12);
-    await this.prisma.user.update({
-      where: { id: payload.sub },
-      data: { password: hashedPassword, refreshToken: null },
     });
 
-    return { message: 'Password reset successful' };
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    const { password, refreshToken, ...safeUser } = user;
+    return safeUser;
   }
 
   private async generateTokens(payload: JwtPayload): Promise<AuthTokens> {
