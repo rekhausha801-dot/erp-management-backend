@@ -2,6 +2,7 @@ import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { json, urlencoded } from 'express';
 import { AppModule } from './app.module';
 import { createGlobalValidationPipe } from './common/pipes/validation.pipe';
 
@@ -13,6 +14,8 @@ async function bootstrap() {
   const apiPrefix = configService.get<string>('apiPrefix') ?? 'api/v1';
   const port = configService.get<number>('port') ?? 5000;
 
+  app.use(json({ limit: '15mb' }));
+  app.use(urlencoded({ extended: true, limit: '15mb' }));
   app.enableCors();
   app.setGlobalPrefix(apiPrefix);
   app.useGlobalPipes(createGlobalValidationPipe());

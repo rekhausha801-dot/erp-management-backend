@@ -87,6 +87,16 @@ export class EmployeesController {
     return this.employeesService.update(companyId, id, dto);
   }
 
+  @Post(':id/biometric')
+  @ApiOperation({ summary: 'Register or update employee biometric fingerprint' })
+  registerBiometric(
+    @CompanyId() companyId: string,
+    @Param('id') id: string,
+    @Body() body: { credentialId: string },
+  ) {
+    return this.employeesService.registerBiometric(companyId, id, body.credentialId);
+  }
+
   @Delete(':id')
   @Roles(Role.SUPER_ADMIN, Role.ADMIN, Role.HR)
   @ApiOperation({ summary: 'Deactivate employee' })
