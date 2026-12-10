@@ -195,7 +195,20 @@ export class EmployeesController {
     return this.employeesService.update(validCompanyId, id, dto);
   }
 
+<<<<<<< HEAD
   @Public()
+=======
+  @Post(':id/biometric')
+  @ApiOperation({ summary: 'Register or update employee biometric fingerprint' })
+  registerBiometric(
+    @CompanyId() companyId: string,
+    @Param('id') id: string,
+    @Body() body: { credentialId: string },
+  ) {
+    return this.employeesService.registerBiometric(companyId, id, body.credentialId);
+  }
+
+>>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
   @Delete(':id')
   @ApiOperation({ summary: 'Deactivate / Soft delete employee' })
   async remove(@CompanyId() companyId: string, @Param('id') id: string, @Req() req: any) {

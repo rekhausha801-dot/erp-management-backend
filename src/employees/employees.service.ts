@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   ConflictException,
+  NotImplementedException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -571,6 +572,7 @@ export class EmployeesService {
     };
   }
 
+<<<<<<< HEAD
   // Find single employee by ID
   async findOne(companyId: string, id: string) {
     const cid = await this.getValidCompanyId(companyId);
@@ -782,15 +784,30 @@ export class EmployeesService {
   }
 
   // Soft delete employee
+=======
+  async registerBiometric(companyId: string, id: string, _credentialId: string) {
+    await this.findOne(companyId, id);
+    throw new NotImplementedException(
+      'Biometric registration is disabled until biometric columns are added to the Employee database schema.',
+    );
+  }
+
+>>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
   async remove(companyId: string, id: string) {
     const cid = await this.getValidCompanyId(companyId);
 
+<<<<<<< HEAD
     const existing = await this.prisma.employee.findFirst({
       where: {
         OR: [{ id }, { employeeCode: id }],
         companyId: cid,
         deletedAt: null,
       },
+=======
+  async createDepartment(companyId: string, dto: CreateDepartmentDto) {
+    const existing = await this.prisma.department.findFirst({
+      where: { companyId, branchId: null, name: dto.name },
+>>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
     });
 
     if (!existing) {
@@ -916,6 +933,21 @@ export class EmployeesService {
     });
   }
 
+<<<<<<< HEAD
+=======
+  async createDesignation(companyId: string, dto: CreateDesignationDto) {
+    const existing = await this.prisma.designation.findFirst({
+      where: { companyId, branchId: null, departmentId: null, name: dto.name },
+    });
+    if (existing) {
+      throw new ConflictException('Designation already exists');
+    }
+    return this.prisma.designation.create({
+      data: { companyId, name: dto.name, description: dto.description },
+    });
+  }
+
+>>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
   async findDesignations(companyId: string) {
     const cid = await this.getValidCompanyId(companyId);
     return this.prisma.designation.findMany({

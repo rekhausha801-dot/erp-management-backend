@@ -8,6 +8,8 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Roles } from '../common/decorators/roles.decorator';
+import { Role } from '../common/enums/role.enum';
 import { CompanyId } from '../common/decorators/company-id.decorator';
 import {
   CreatePurchaseInvoiceDto,
@@ -19,6 +21,7 @@ import { PurchasesService } from './purchases.service';
 
 @ApiTags('Purchases')
 @ApiBearerAuth()
+@Roles(Role.SUPER_ADMIN, Role.ADMIN, Role.STORE_MANAGER)
 @Controller('purchases')
 export class PurchasesController {
   constructor(private readonly purchasesService: PurchasesService) {}

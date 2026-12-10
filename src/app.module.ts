@@ -11,6 +11,8 @@ import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
 import { AuthModule } from './auth/auth.module';
 import { CompaniesModule } from './companies/companies.module';
+import { BranchesModule } from './branches/branches.module';
+import { AuditModule } from './audit/audit.module';
 import { UsersModule } from './users/users.module';
 import { EmployeesModule } from './employees/employees.module';
 import { AttendanceModule } from './attendance/attendance.module';
@@ -39,10 +41,14 @@ import { NotificationsModule } from './notifications/notifications.module';
 import { ChatModule } from './chat/chat.module';
 import { ReportsModule } from './reports/reports.module';
 import { SettingsModule } from './settings/settings.module';
+<<<<<<< HEAD
 import { RbacModule } from './rbac/rbac.module';
 import { BranchesModule } from './branches/branches.module';
 import { DepartmentsModule } from './modules/departments/departments.module';
 import { DesignationsModule } from './modules/designations/designations.module';
+=======
+import { ProductsModule } from './products/products.module';
+>>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
 
 @Module({
   imports: [
@@ -53,6 +59,8 @@ import { DesignationsModule } from './modules/designations/designations.module';
     PrismaModule,
     AuthModule,
     CompaniesModule,
+    BranchesModule,
+    AuditModule,
     UsersModule,
     EmployeesModule,
     BranchesModule,
@@ -84,7 +92,11 @@ import { DesignationsModule } from './modules/designations/designations.module';
     ChatModule,
     ReportsModule,
     SettingsModule,
+<<<<<<< HEAD
     RbacModule,
+=======
+    ProductsModule,
+>>>>>>> 0a3f15e3e42095abd7311fcc0e5a5422942c3445
   ],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },

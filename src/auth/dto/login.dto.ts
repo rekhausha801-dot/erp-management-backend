@@ -16,4 +16,9 @@ export class LoginDto {
   @IsOptional()
   @IsString()
   companyId?: string;
+
+  @ApiPropertyOptional({ description: 'Selected role for role-verified login' })
+  @IsOptional()
+  @IsString()
+  role?: string;
 }

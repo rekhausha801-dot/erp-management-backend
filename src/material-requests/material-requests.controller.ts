@@ -1,3 +1,5 @@
+import { Roles } from '../common/decorators/roles.decorator';
+import { Role } from '../common/enums/role.enum';
 import {
   Body,
   Controller,
@@ -16,6 +18,7 @@ import { MaterialRequestsService } from './material-requests.service';
 
 @ApiTags('Material Requests')
 @ApiBearerAuth()
+@Roles(Role.SUPER_ADMIN, Role.ADMIN, Role.STORE_MANAGER, Role.SUPERVISOR)
 @Controller('material-requests')
 export class MaterialRequestsController {
   constructor(

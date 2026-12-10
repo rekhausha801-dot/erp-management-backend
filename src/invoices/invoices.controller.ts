@@ -8,6 +8,8 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Roles } from '../common/decorators/roles.decorator';
+import { Role } from '../common/enums/role.enum';
 import { CompanyId } from '../common/decorators/company-id.decorator';
 import { CreateInvoiceDto } from './dto/create-invoice.dto';
 import { QueryInvoiceDto } from './dto/query-invoice.dto';
@@ -16,6 +18,7 @@ import { InvoicesService } from './invoices.service';
 
 @ApiTags('Invoices (Service & General)')
 @ApiBearerAuth()
+@Roles(Role.SUPER_ADMIN, Role.ADMIN, Role.ACCOUNTANT)
 @Controller('invoices')
 export class InvoicesController {
   constructor(private readonly invoicesService: InvoicesService) {}

@@ -31,6 +31,80 @@ export class AuthService {
     private readonly mailService: MailService,
   ) {}
 
+  async getAvailableRoles(roleFilter?: string) {
+    const users = await this.prisma.user.findMany({
+      where: { isActive: true },
+      select: {
+        id: true,
+        email: true,
+        firstName: true,
+        lastName: true,
+        companies: {
+          where: { isActive: true },
+          select: { role: true, companyId: true },
+          take: 1,
+        },
+      },
+      orderBy: { createdAt: 'asc' },
+    });
+
+    const mapped = users.map((u) => ({
+      id: u.id,
+      name: `${u.firstName} ${u.lastName}`.trim(),
+      email: u.email,
+      role: u.companies[0]?.role || 'EMPLOYEE',
+    }));
+
+    if (roleFilter?.trim()) {
+      const allowedRoles = ['SUPER_ADMIN', 'ADMIN', 'HR', 'ACCOUNTANT', 'SUPERVISOR', 'STORE_MANAGER', 'EMPLOYEE'];
+      const target = roleFilter.trim().toUpperCase();
+      if (!allowedRoles.includes(target)) {
+        throw new BadRequestException('Invalid role');
+      }
+      return mapped.filter((u) => u.role.toUpperCase() === target);
+    }
+    return mapped;
+  }
+
+  async getMe(userId: string, companyId: string, role: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { id: true, email: true, firstName: true, lastName: true, isActive: true },
+    });
+    if (!user || !user.isActive) {
+      throw new UnauthorizedException('Invalid credentials');
+    }
+    const roleModules: Record<string, string[]> = {
+      SUPER_ADMIN: ['super-admin', 'business-overview', 'companies', 'users', 'sales', 'purchase', 'inventory', 'finance', 'hr', 'reports', 'settings'],
+      ADMIN: ['dashboard', 'business-overview', 'customers', 'sales', 'crm', 'enquiry', 'quotation', 'orders', 'products', 'inventory', 'purchase', 'finance', 'hr', 'reports', 'settings'],
+      SALES_MANAGER: ['sales', 'crm', 'customers', 'invoices', 'payments', 'reports'],
+      SALES_EXECUTIVE: ['crm', 'customers', 'invoices', 'proforma', 'tasks'],
+      PURCHASE_MANAGER: ['purchase', 'suppliers', 'requisitions', 'orders', 'grn', 'ledger', 'payments', 'returns', 'reports'],
+      PURCHASE_EXECUTIVE: ['purchase', 'suppliers', 'requisitions', 'orders', 'grn', 'ledger'],
+      INVENTORY_MANAGER: ['inventory', 'products', 'stock', 'reports'],
+      STORE_KEEPER: ['inventory', 'stock', 'grn'],
+      ACCOUNTANT: ['finance', 'payments', 'receivable', 'payable', 'banking', 'accounting', 'gst', 'reports'],
+      HR_MANAGER: ['hr', 'employees', 'attendance', 'shifts', 'payroll', 'recruitment', 'expenses', 'performance', 'tasks', 'reports'],
+      HR_EXECUTIVE: ['hr', 'employees', 'attendance', 'recruitment', 'tasks'],
+      EMPLOYEE: ['employee-dashboard', 'profile', 'attendance', 'payslips', 'leave', 'expenses', 'tasks', 'performance', 'documents'],
+      // Legacy aliases
+      HR: ['hr', 'employees', 'attendance', 'leave', 'payroll'],
+      SUPERVISOR: ['sales', 'crm', 'enquiry', 'quotation', 'orders', 'customers', 'reports'],
+      STORE_MANAGER: ['products', 'inventory', 'purchase', 'suppliers', 'stock'],
+    };
+    return {
+      user: {
+        id: user.id,
+        email: user.email,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        role,
+        companyId,
+      },
+      allowedModules: roleModules[String(role).toUpperCase()] || [],
+    };
+  }
+
   async register(dto: RegisterDto) {
     const existing = await this.prisma.user.findUnique({
       where: { email: dto.email },
@@ -46,14 +120,23 @@ export class AuthService {
       let assignedRole: Role = (dto.role as Role) ?? Role.EMPLOYEE;
 
       if (!companyId && dto.companyName) {
-        const company = await tx.company.create({
-          data: {
-            name: dto.companyName,
-            email: dto.email,
-          },
+        const existingComp = await tx.company.findFirst({
+          where: { name: dto.companyName },
         });
-        companyId = company.id;
-        assignedRole = Role.ADMIN;
+        if (existingComp) {
+          companyId = existingComp.id;
+        } else {
+          const company = await tx.company.create({
+            data: {
+              name: dto.companyName,
+              email: dto.email,
+            },
+          });
+          companyId = company.id;
+          if (!dto.role) {
+            assignedRole = Role.ADMIN;
+          }
+        }
       }
 
       if (!companyId) {
@@ -110,6 +193,83 @@ export class AuthService {
     };
   }
 
+  async superAdminStatus() {
+    const count = await this.prisma.userCompany.count({ where: { role: 'SUPER_ADMIN' } });
+    return { exists: count > 0 };
+  }
+
+  async registerSuperAdmin(dto: { fullName: string; email: string; phone?: string; password: string }) {
+    const existingSuperAdmin = await this.prisma.userCompany.count({ where: { role: 'SUPER_ADMIN' } });
+    if (existingSuperAdmin > 0) {
+      throw new ConflictException('Super Admin account already exists. Registration is disabled.');
+    }
+    const existingEmail = await this.prisma.user.findUnique({
+      where: { email: dto.email.trim().toLowerCase() },
+    });
+    if (existingEmail) {
+      throw new ConflictException('Email is already registered.');
+    }
+    const parts = (dto.fullName || 'Super Admin').trim().split(/\s+/);
+    const firstName = parts[0] || 'Super';
+    const lastName = parts.slice(1).join(' ') || 'Admin';
+    const hashedPassword = await bcrypt.hash(dto.password, 12);
+
+    await this.prisma.user.create({
+      data: {
+        email: dto.email.trim().toLowerCase(),
+        password: hashedPassword,
+        firstName,
+        lastName,
+        phone: dto.phone,
+        isActive: true,
+      },
+    });
+    return { message: 'Super Admin account created successfully.' };
+  }
+
+  async demoLogin(email: string, role?: string): Promise<LoginResponse> {
+    if (process.env.NODE_ENV === 'production') {
+      throw new ForbiddenException('Demo login is disabled in production');
+    }
+    const user = await this.prisma.user.findUnique({
+      where: { email: email?.trim() },
+      include: {
+        companies: {
+          where: { isActive: true },
+          include: { company: true },
+        },
+      },
+    });
+    if (!user || !user.isActive) {
+      throw new UnauthorizedException('Invalid credentials');
+    }
+    const activeCompanies = user.companies.filter((uc) => uc.company.isActive);
+    if (activeCompanies.length === 0) {
+      throw new ForbiddenException('User does not belong to any active company');
+    }
+    const selected = activeCompanies[0];
+    if (role?.trim() && String(selected.role).toUpperCase() !== role.trim().toUpperCase()) {
+      throw new UnauthorizedException('Invalid credentials');
+    }
+    const tokens = await this.generateTokens({
+      sub: user.id,
+      email: user.email,
+      companyId: selected.companyId,
+      role: selected.role,
+    });
+    return {
+      user: {
+        id: user.id,
+        email: user.email,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        role: selected.role,
+        companyId: selected.companyId,
+      },
+      tokens,
+    };
+  }
+
   async login(dto: LoginDto): Promise<LoginResponse> {
     const user = await this.prisma.user.findUnique({
       where: { email: dto.email },
@@ -152,6 +312,10 @@ export class AuthService {
 
     if (!selected) {
       throw new ForbiddenException('You do not have access to the selected company');
+    }
+
+    if (dto.role?.trim() && String(selected.role).toUpperCase() !== dto.role.trim().toUpperCase()) {
+      throw new UnauthorizedException('Invalid credentials');
     }
 
     const tokens = await this.generateTokens({

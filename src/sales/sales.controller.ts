@@ -9,6 +9,8 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Roles } from '../common/decorators/roles.decorator';
+import { Role } from '../common/enums/role.enum';
 import { CompanyId } from '../common/decorators/company-id.decorator';
 import { CreateLeadDto, CreateSalesDto } from './dto/create-sales.dto';
 import { QuerySalesDto } from './dto/query-sales.dto';
@@ -17,6 +19,7 @@ import { SalesService } from './sales.service';
 
 @ApiTags('Sales Management')
 @ApiBearerAuth()
+@Roles(Role.SUPER_ADMIN, Role.ADMIN, Role.SUPERVISOR, Role.ACCOUNTANT)
 @Controller('sales')
 export class SalesController {
   constructor(private readonly salesService: SalesService) {}
